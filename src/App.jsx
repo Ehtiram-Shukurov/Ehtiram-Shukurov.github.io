@@ -1,29 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { CONTENT, SHOWCASE_URL, SHOWCASE_LIVE } from "./content";
 import "./App.css";
-import Background from './Background';
 import logo from '/umn_logo.jpeg';
-
-const DBASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
-
-const TAG_ICON = {
-  "Unreal Engine 5": { src: "unrealengine/unrealengine-original.svg", invert: true },
-  "Blueprints":      { src: "unrealengine/unrealengine-original.svg", invert: true },
-  "MetaHuman":       { src: "unrealengine/unrealengine-original.svg", invert: true },
-  "Unity":           { src: "unity/unity-original.svg", invert: true },
-  "Python":          { src: "python/python-original.svg", invert: false },
-  "C++":             { src: "cplusplus/cplusplus-original.svg", invert: false },
-  "C#":              { src: "csharp/csharp-original.svg", invert: false },
-  "React":           { src: "react/react-original.svg", invert: false },
-  "TypeScript":      { src: "typescript/typescript-original.svg", invert: false },
-  "JavaScript":      { src: "javascript/javascript-original.svg", invert: false },
-  "SvelteKit":       { src: "svelte/svelte-original.svg", invert: false },
-  "Svelte / SvelteKit": { src: "svelte/svelte-original.svg", invert: false },
-  "D3.js":           { src: "d3js/d3js-original.svg", invert: false },
-  "Git":             { src: "git/git-original.svg", invert: false },
-  "OpenGL":          { src: "opengl/opengl-original.svg", invert: false },
-  "Azure OpenAI":    { src: "azure/azure-original.svg", invert: false },
-};
 
 const UMNLogo = () => (
   <div style={{
@@ -107,38 +85,9 @@ const Para = ({ parts }) => (
   </p>
 );
 
-const TagPill = ({ label }) => {
-  const icon = TAG_ICON[label];
-  return (
-    <span className="tag">
-      {icon && (
-        <img
-          src={DBASE + icon.src}
-          alt=""
-          className="tag-icon"
-          style={{ filter: icon.invert ? "invert(1)" : "none" }}
-        />
-      )}
-      {label}
-    </span>
-  );
-};
+const TagPill = ({ label }) => <span className="tag">{label}</span>;
 
-const SkillBadge = ({ label }) => {
-  const icon = TAG_ICON[label];
-  return (
-    <span className="skill">
-      {icon && (
-        <img
-          src={DBASE + icon.src}
-          alt=""
-          style={{ width: 16, height: 16, objectFit: "contain", marginRight: 7, verticalAlign: "middle", filter: icon.invert ? "invert(1)" : "none", opacity: 0.85 }}
-        />
-      )}
-      {label}
-    </span>
-  );
-};
+const SkillBadge = ({ label }) => <span className="skill">{label}</span>;
 
 const GHIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
@@ -203,7 +152,6 @@ export default function Portfolio() {
   return (
     <>
       <a className="skip-link" href="#main-content">{lang === "en" ? "Skip to content" : "Məzmuna keç"}</a>
-      <Background />
       <div className="portfolio" ref={wrapRef} onMouseMove={handleMouseMove} >
 
         <aside className="sidebar">
