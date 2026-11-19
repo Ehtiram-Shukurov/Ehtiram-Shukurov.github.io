@@ -132,6 +132,58 @@ const SkillBadge = ({ label }) => {
   );
 };
 
+const ProjectCard = ({ p, c }) => {
+  const [open, setOpen] = useState(false);
+  const detailsId = `details-${p.id}`;
+  return (
+    <article className={`proj-card${open ? " open" : ""}`}>
+      {p.cover === "dimension" && (
+        <div className="dimension-cover" aria-hidden="true">
+          <span className="dimension-name">Dimension<span>.</span></span>
+          <div className="dimension-metrics">{["100,000", "943", "1,682"].map((value, j) => <span key={value}><strong>{value}</strong>{c.coverLabels[j]}</span>)}</div>
+        </div>
+      )}
+      {p.image && (
+        <div className="proj-image-wrap">
+          <img className="proj-image" src={p.image} alt={p.title} loading="lazy" />
+        </div>
+      )}
+      <div className="proj-content">
+        <p className="meta-line">{p.sub.split(' · ').join(', ')}</p>
+        <h3 className="proj-title">{p.title}</h3>
+        <p className="proj-summary">{p.short}</p>
+        <div className="proj-details" id={detailsId} hidden={!open}>
+          <p className="proj-desc">{p.desc}</p>
+          {p.points && (
+            <div className="proj-points">
+              <h4 className="col-title">{c.contribution}</h4>
+              <ul className="bullets">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+            </div>
+          )}
+        </div>
+        <p className="proj-tags">{p.tags.join(', ')}</p>
+        <div className="proj-links">
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noreferrer" className="proj-link">
+              <IconGH /> {c.linkLabels.code}
+            </a>
+          )}
+          {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="proj-link">{c.linkLabels.live} <span aria-hidden="true">↗</span></a>}
+          {p.demo && (
+            <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link">
+              <IconPlay /> {c.linkLabels.demo}
+            </a>
+          )}
+          <button type="button" className="details-btn" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen(!open)}>
+            {open ? c.details.hide : c.details.show}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 const CompareSlider = ({ left, right, leftLabel, rightLabel, hint, aria }) => {
   const [pos, setPos] = useState(50);
   const [touched, setTouched] = useState(false);
@@ -310,48 +362,7 @@ export default function Portfolio() {
             <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("projects")]}</h2>
             <p className="project-intro">{c.projectIntro}</p>
             <div className="proj-list">
-              {c.projects.map((p) => (
-                <article key={p.id} className="proj-card">
-                  {p.cover === "dimension" && (
-                    <div className="dimension-cover" aria-hidden="true">
-                      <span className="dimension-name">Dimension<span>.</span></span>
-                      <div className="dimension-metrics">{["100,000", "943", "1,682"].map((value, j) => <span key={value}><strong>{value}</strong>{c.coverLabels[j]}</span>)}</div>
-                    </div>
-                  )}
-                  {p.image && (
-                    <div className="proj-image-wrap">
-                      <img className="proj-image" src={p.image} alt={p.title} loading="lazy" />
-                    </div>
-                  )}
-                  <div className="proj-content">
-                    <h3 className="proj-title">{p.title}</h3>
-                    <p className="meta-line">{p.sub.split(' · ').join(', ')}</p>
-                    <p className="proj-desc">{p.desc}</p>
-                    {p.points && (
-                      <div className="proj-points">
-                        <h4 className="col-title">{c.contribution}</h4>
-                        <ul className="bullets">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                      </div>
-                    )}
-                    <p className="proj-tags">{p.tags.join(', ')}</p>
-                    {(p.github || p.demo || p.live) && (
-                      <div className="proj-links">
-                        {p.github && (
-                          <a href={p.github} target="_blank" rel="noreferrer" className="proj-link">
-                            <IconGH /> {c.linkLabels.code}
-                          </a>
-                        )}
-                        {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="proj-link">{c.linkLabels.live} <span aria-hidden="true">↗</span></a>}
-                        {p.demo && (
-                          <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link">
-                            <IconPlay /> {c.linkLabels.demo}
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
+              {c.projects.map((p) => <ProjectCard key={p.id} p={p} c={c} />)}
             </div>
           </section>
 
