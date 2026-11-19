@@ -77,7 +77,7 @@ export const CONTENT = {
       image: '/images/thesis-evaluators.jpg',
       imageAlt: 'The MetaHuman evaluator on the left and the Rocketbox evaluator on the right, seated across the same desk in the same virtual meeting room',
       caption: 'The same moment of the same recorded performance, on both avatars. The room, desk and clipboard are identical, only the evaluator changes.',
-      desc: 'Participants do mental arithmetic in a virtual meeting room on a Meta Quest 3. One group is watched by a MetaHuman evaluator, one by a Rocketbox evaluator, and one by nobody. By design, both evaluators play the same recorded movements and voice, so the comparison is about how the evaluator looks and not what he does.',
+      desc: 'Participants do mental arithmetic in a virtual meeting room on a Meta Quest 3. One group is watched by a MetaHuman evaluator, one by a Rocketbox evaluator, and one by nobody. By design, both evaluators play the same recorded movements and voice, which I performed myself, so the comparison is about how the evaluator looks and not what he does.',
       facts: [
         ['Groups', 'MetaHuman, Rocketbox, no evaluator'],
         ['Task', '8 minute timed arithmetic, MIST style'],
@@ -170,7 +170,7 @@ export const CONTENT = {
       image: '/images/thesis-evaluators.jpg',
       imageAlt: 'Solda MetaHuman, sağda Rocketbox qiymətləndiricisi, eyni virtual iclas otağında eyni masanın arxasında oturub',
       caption: 'Eyni qeydə alınmış ifanın eyni anı, hər iki avatarda. Otaq, masa və qovluq eynidir, yalnız qiymətləndirici dəyişir.',
-      desc: 'İştirakçılar Meta Quest 3 ilə virtual iclas otağında zehni hesablama aparırlar. Bir qrupa MetaHuman qiymətləndirici, digərinə Rocketbox qiymətləndirici baxır, üçüncü qrupa isə heç kim baxmır. Dizayna görə hər iki qiymətləndirici eyni qeydə alınmış hərəkətləri və səsi oynayır, buna görə müqayisə onun nə etdiyinə yox, necə göründüyünə aiddir.',
+      desc: 'İştirakçılar Meta Quest 3 ilə virtual iclas otağında zehni hesablama aparırlar. Bir qrupa MetaHuman qiymətləndirici, digərinə Rocketbox qiymətləndirici baxır, üçüncü qrupa isə heç kim baxmır. Dizayna görə hər iki qiymətləndirici eyni qeydə alınmış hərəkətləri və səsi (özüm ifa etmişəm) oynayır, buna görə müqayisə onun nə etdiyinə yox, necə göründüyünə aiddir.',
       facts: [
         ['Qruplar', 'MetaHuman, Rocketbox, qiymətləndiricisiz'],
         ['Tapşırıq', '8 dəqiqəlik vaxt məhdudiyyətli hesablama, MIST üslubu'],
