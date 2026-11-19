@@ -4,27 +4,6 @@ import "./App.css";
 import Background from './Background';
 import logo from '/umn_logo.jpeg';
 
-const DBASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
-
-const TAG_ICON = {
-  "Unreal Engine 5": { src: "unrealengine/unrealengine-original.svg", invert: true },
-  "Blueprints":      { src: "unrealengine/unrealengine-original.svg", invert: true },
-  "MetaHuman":       { src: "unrealengine/unrealengine-original.svg", invert: true },
-  "Unity":           { src: "unity/unity-original.svg", invert: true },
-  "Python":          { src: "python/python-original.svg", invert: false },
-  "C++":             { src: "cplusplus/cplusplus-original.svg", invert: false },
-  "C#":              { src: "csharp/csharp-original.svg", invert: false },
-  "React":           { src: "react/react-original.svg", invert: false },
-  "TypeScript":      { src: "typescript/typescript-original.svg", invert: false },
-  "JavaScript":      { src: "javascript/javascript-original.svg", invert: false },
-  "SvelteKit":       { src: "svelte/svelte-original.svg", invert: false },
-  "Svelte / SvelteKit": { src: "svelte/svelte-original.svg", invert: false },
-  "D3.js":           { src: "d3js/d3js-original.svg", invert: false },
-  "Git":             { src: "git/git-original.svg", invert: false },
-  "OpenGL":          { src: "opengl/opengl-original.svg", invert: false },
-  "Azure OpenAI":    { src: "azure/azure-original.svg", invert: false },
-};
-
 const UMNLogo = () => (
   <div style={{
     width: 42, height: 42,
@@ -107,38 +86,6 @@ const Para = ({ parts }) => (
   </p>
 );
 
-const TagPill = ({ label }) => {
-  const icon = TAG_ICON[label];
-  return (
-    <span className="tag">
-      {icon && (
-        <img
-          src={DBASE + icon.src}
-          alt=""
-          className="tag-icon"
-          style={{ filter: icon.invert ? "invert(1)" : "none" }}
-        />
-      )}
-      {label}
-    </span>
-  );
-};
-
-const SkillBadge = ({ label }) => {
-  const icon = TAG_ICON[label];
-  return (
-    <span className="skill">
-      {icon && (
-        <img
-          src={DBASE + icon.src}
-          alt=""
-          style={{ width: 16, height: 16, objectFit: "contain", marginRight: 7, verticalAlign: "middle", filter: icon.invert ? "invert(1)" : "none", opacity: 0.85 }}
-        />
-      )}
-      {label}
-    </span>
-  );
-};
 
 const GHIcon = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
@@ -254,20 +201,29 @@ export default function Portfolio() {
                 <figcaption className="research-caption">{c.research.caption}</figcaption>
               </figure>
               <div className="research-body">
-                <div className="proj-sub">{c.research.sub}</div>
+                <p className="meta-line">{c.research.sub.split(' · ').join(', ')}</p>
                 <h3 className="research-title">
                   {c.research.title}
                   <span className="badge-progress">{c.research.badge}</span>
                 </h3>
-                <p className="proj-desc">{c.research.desc}</p>
-                <dl className="research-facts">
-                  {c.research.facts.map(([k, v]) => (
-                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-                  ))}
-                </dl>
-                <p className="proj-contribution"><strong>{c.research.builtLabel}</strong>{c.research.built}</p>
-                <p className="research-status">{c.research.status}</p>
-                <div className="tags">{c.research.tags.map((t, j) => <TagPill key={j} label={t} />)}</div>
+                <p className="research-desc">{c.research.desc}</p>
+                <div className="research-cols">
+                  <div>
+                    <h4 className="col-title">{c.research.designLabel}</h4>
+                    <dl className="research-facts">
+                      {c.research.facts.map(([k, v]) => (
+                        <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div>
+                    <h4 className="col-title">{c.research.builtLabel}</h4>
+                    <ul className="bullets">
+                      {c.research.builtItems.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <p className="research-status"><strong>{c.research.statusLabel}</strong>{c.research.status}</p>
                 {SHOWCASE_LIVE && (
                   <div className="proj-links">
                     <a href={SHOWCASE_URL} target="_blank" rel="noreferrer" className="proj-link">{c.research.link} <span aria-hidden="true">↗</span></a>
@@ -305,11 +261,16 @@ export default function Portfolio() {
                     </div>
                   )}
                   <div className="proj-content">
-                    <div className="proj-sub">{p.sub}</div>
                     <h3 className="proj-title">{p.title}</h3>
+                    <p className="meta-line">{p.sub.split(' · ').join(', ')}</p>
                     <p className="proj-desc">{p.desc}</p>
-                    {p.contribution && <p className="proj-contribution"><strong>{c.contribution}</strong>{p.contribution}</p>}
-                    <div className="tags">{p.tags.map((t, j) => <TagPill key={j} label={t} />)}</div>
+                    {p.points && (
+                      <div className="proj-points">
+                        <h4 className="col-title">{c.contribution}</h4>
+                        <ul className="bullets">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                      </div>
+                    )}
+                    <p className="proj-tags">{p.tags.join(', ')}</p>
                     {(p.github || p.demo || p.live) && (
                       <div className="proj-links">
                         {p.github && (
@@ -370,10 +331,14 @@ export default function Portfolio() {
 
           <section id="skills" className="p-section">
             <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("skills")]}</h2>
-            {c.skillGroups.map(([label, items]) => <div className="skill-group" key={label}>
-              <h3 className="skill-cat-label">{label}</h3>
-              <div className="skills-grid">{items.map(item => <SkillBadge key={item} label={item} />)}</div>
-            </div>)}
+            <div className="skill-rows">
+              {c.skillGroups.map(([label, items]) => (
+                <div className="skill-row" key={label}>
+                  <h3 className="skill-cat-label">{label}</h3>
+                  <p className="skill-list">{items.join(', ')}</p>
+                </div>
+              ))}
+            </div>
             <div className="contact-box">
               <h3 className="contact-title">{c.contact.title}</h3>
               <div className="contact-sub">{c.contact.sub}</div>
