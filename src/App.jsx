@@ -184,37 +184,6 @@ const ProjectCard = ({ p, c }) => {
   );
 };
 
-const PALETTES = [
-  { id: "graphite", name: "Graphite (new default)", bg: "#0b0d10", acc: "#6cb8ec" },
-  { id: "navy", name: "Navy (before)", bg: "#07101f", acc: "#6cb8ec" },
-  { id: "teal", name: "Graphite & Teal", bg: "#0a1214", acc: "#4fd1bd" },
-  { id: "violet", name: "Midnight & Violet", bg: "#0d0b1d", acc: "#a99cf6" },
-  { id: "gold", name: "Ocean & Gold", bg: "#061a24", acc: "#e8b44c" },
-  { id: "paper", name: "Paper (light)", bg: "#f4f6f9", acc: "#1d5fd1" },
-];
-const PICKER_ON = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("palettes");
-
-const PalettePicker = () => {
-  const [palette, setPalette] = useState(() => {
-    try { return localStorage.getItem("palette") || "graphite"; } catch { return "graphite"; }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.palette = palette;
-    try { localStorage.setItem("palette", palette); } catch { /* storage blocked */ }
-  }, [palette]);
-  return (
-    <div className="palette-picker" role="group" aria-label="Palette">
-      <strong>Palette</strong>
-      {PALETTES.map((pal) => (
-        <button key={pal.id} type="button" className={palette === pal.id ? "on" : ""} aria-pressed={palette === pal.id} onClick={() => setPalette(pal.id)}>
-          <span className="swatch" style={{ background: `linear-gradient(90deg, ${pal.bg} 55%, ${pal.acc} 55%)` }} />
-          {pal.name}
-        </button>
-      ))}
-    </div>
-  );
-};
-
 const CompareSlider = ({ left, right, leftLabel, rightLabel, hint, aria }) => {
   const [pos, setPos] = useState(50);
   const [touched, setTouched] = useState(false);
@@ -287,7 +256,6 @@ export default function Portfolio() {
     <>
       <a className="skip-link" href="#main-content">{lang === "en" ? "Skip to content" : "Məzmuna keç"}</a>
       <Suspense fallback={null}><Background /></Suspense>
-      {PICKER_ON && <PalettePicker />}
       <div className="portfolio" ref={wrapRef} onMouseMove={handleMouseMove}>
 
         <header className="topbar" ref={barRef}>
