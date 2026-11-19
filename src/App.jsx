@@ -185,7 +185,8 @@ const ProjectCard = ({ p, c }) => {
 };
 
 const PALETTES = [
-  { id: "navy", name: "Navy (current)", bg: "#07101f", acc: "#6cb8ec" },
+  { id: "graphite", name: "Graphite (new default)", bg: "#0b0d10", acc: "#6cb8ec" },
+  { id: "navy", name: "Navy (before)", bg: "#07101f", acc: "#6cb8ec" },
   { id: "teal", name: "Graphite & Teal", bg: "#0a1214", acc: "#4fd1bd" },
   { id: "violet", name: "Midnight & Violet", bg: "#0d0b1d", acc: "#a99cf6" },
   { id: "gold", name: "Ocean & Gold", bg: "#061a24", acc: "#e8b44c" },
@@ -195,7 +196,7 @@ const PICKER_ON = typeof window !== "undefined" && new URLSearchParams(window.lo
 
 const PalettePicker = () => {
   const [palette, setPalette] = useState(() => {
-    try { return localStorage.getItem("palette") || "navy"; } catch { return "navy"; }
+    try { return localStorage.getItem("palette") || "graphite"; } catch { return "graphite"; }
   });
   useEffect(() => {
     document.documentElement.dataset.palette = palette;
