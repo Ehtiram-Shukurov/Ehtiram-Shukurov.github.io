@@ -57,6 +57,20 @@ export default function Background() {
       scene.add(mesh);
       return mesh;
     });
+    // Colors come from the page palette (CSS variables), so the scene recolors with it.
+    let wire1 = '#38bdf8';
+    const applyPalette = () => {
+      const css = getComputedStyle(document.documentElement);
+      const c1 = css.getPropertyValue('--wire-1').trim() || '#38bdf8';
+      const c2 = css.getPropertyValue('--wire-2').trim() || '#818cf8';
+      const blending = css.getPropertyValue('--wire-blend').trim() === 'normal' ? THREE.NormalBlending : THREE.AdditiveBlending;
+      wire1 = c1;
+      [points.material, connections.material].forEach(m => { m.color.set(c1); m.blending = blending; m.needsUpdate = true; });
+      shapes.forEach((mesh, i) => { mesh.material.color.set(i % 2 === 0 ? c1 : c2); mesh.material.blending = blending; mesh.material.needsUpdate = true; });
+    };
+    applyPalette();
+    const paletteWatch = new MutationObserver(applyPalette);
+    paletteWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
     const pointer = { x: 0, y: 0 };
     const edges = shapes.map(mesh => new THREE.EdgesGeometry(mesh.geometry));
     const project = (x, y, z, matrix) => {
@@ -70,7 +84,7 @@ export default function Background() {
       if (!ctx) return;
       camera.updateMatrixWorld();
       ctx.clearRect(0, 0, innerWidth, innerHeight);
-      ctx.strokeStyle = '#38bdf8';
+      ctx.strokeStyle = wire1;
       ctx.globalAlpha = 0.2;
       ctx.beginPath();
       for (let i = 0; i < count; i++) {
@@ -78,7 +92,7 @@ export default function Background() {
         ctx.lineTo(...project(...lines.subarray(i * 6 + 3, i * 6 + 6)));
       }
       ctx.stroke();
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = wire1;
       ctx.globalAlpha = 0.95;
       for (let i = 0; i < 30; i++) {
         const [x, y] = project(...positions.subarray(i * 3, i * 3 + 3));
@@ -142,6 +156,7 @@ export default function Background() {
     render();
     return () => {
       cancelAnimationFrame(frame);
+      paletteWatch.disconnect();
       window.removeEventListener('pointermove', move);
       window.removeEventListener('resize', resize);
       [points, connections, ...shapes].forEach(object => { object.geometry.dispose(); object.material.dispose(); });

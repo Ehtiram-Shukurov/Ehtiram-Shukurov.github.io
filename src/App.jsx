@@ -124,7 +124,7 @@ const SkillBadge = ({ label }) => {
         <img
           src={DBASE + icon.src}
           alt=""
-          style={{ width: 16, height: 16, objectFit: "contain", marginRight: 7, verticalAlign: "middle", filter: icon.invert ? "invert(1)" : "none", opacity: 0.85 }}
+          style={{ width: 16, height: 16, objectFit: "contain", marginRight: 7, verticalAlign: "middle", filter: icon.invert ? "var(--icon-invert)" : "none", opacity: 0.85 }}
         />
       )}
       {label}
@@ -181,6 +181,36 @@ const ProjectCard = ({ p, c }) => {
         </div>
       </div>
     </article>
+  );
+};
+
+const PALETTES = [
+  { id: "navy", name: "Navy (current)", bg: "#07101f", acc: "#6cb8ec" },
+  { id: "teal", name: "Graphite & Teal", bg: "#0a1214", acc: "#4fd1bd" },
+  { id: "violet", name: "Midnight & Violet", bg: "#0d0b1d", acc: "#a99cf6" },
+  { id: "gold", name: "Ocean & Gold", bg: "#061a24", acc: "#e8b44c" },
+  { id: "paper", name: "Paper (light)", bg: "#f4f6f9", acc: "#1d5fd1" },
+];
+const PICKER_ON = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("palettes");
+
+const PalettePicker = () => {
+  const [palette, setPalette] = useState(() => {
+    try { return localStorage.getItem("palette") || "navy"; } catch { return "navy"; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.palette = palette;
+    try { localStorage.setItem("palette", palette); } catch { /* storage blocked */ }
+  }, [palette]);
+  return (
+    <div className="palette-picker" role="group" aria-label="Palette">
+      <strong>Palette</strong>
+      {PALETTES.map((pal) => (
+        <button key={pal.id} type="button" className={palette === pal.id ? "on" : ""} aria-pressed={palette === pal.id} onClick={() => setPalette(pal.id)}>
+          <span className="swatch" style={{ background: `linear-gradient(90deg, ${pal.bg} 55%, ${pal.acc} 55%)` }} />
+          {pal.name}
+        </button>
+      ))}
+    </div>
   );
 };
 
@@ -256,6 +286,7 @@ export default function Portfolio() {
     <>
       <a className="skip-link" href="#main-content">{lang === "en" ? "Skip to content" : "Məzmuna keç"}</a>
       <Suspense fallback={null}><Background /></Suspense>
+      {PICKER_ON && <PalettePicker />}
       <div className="portfolio" ref={wrapRef} onMouseMove={handleMouseMove}>
 
         <header className="topbar" ref={barRef}>
