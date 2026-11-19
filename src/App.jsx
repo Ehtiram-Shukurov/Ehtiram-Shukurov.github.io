@@ -218,7 +218,7 @@ export default function Portfolio() {
         <main id="main-content" tabIndex={-1} className="page">
 
           <section id="about" className="p-section">
-            <div className={`hero${HERO_PHOTO ? " has-photo" : ""}`}>
+            <div className="hero">
               <div className="hero-text">
                 <h1 className="p-name">Ehtiram <span className="p-nick">(Ezra)</span> Shukurov</h1>
                 <div className="p-role">{c.role}</div>
@@ -232,16 +232,17 @@ export default function Portfolio() {
                 </div>
                 <div className="status-badge"><span className="pulse-ring" />{c.status}</div>
               </div>
-              {HERO_PHOTO && <img className="hero-photo" src={HERO_PHOTO} alt="Ehtiram (Ezra) Shukurov" />}
-            </div>
-
-            <div className="updates">
-              <h2 className="block-title">{c.updatesTitle}</h2>
-              <ul className="updates-list">
-                {c.updates.map(([date, text]) => (
-                  <li key={date + text}><span className="upd-date">{date}</span><span className="upd-text">{text}</span></li>
-                ))}
-              </ul>
+              <aside className="hero-side">
+                {HERO_PHOTO && <img className="hero-photo" src={HERO_PHOTO} alt="Ehtiram (Ezra) Shukurov" />}
+                <div className="updates">
+                  <h2 className="block-title">{c.updatesTitle}</h2>
+                  <ul className="updates-list">
+                    {c.updates.map(([date, text]) => (
+                      <li key={date + text}><span className="upd-date">{date}</span><span className="upd-text">{text}</span></li>
+                    ))}
+                  </ul>
+                </div>
+              </aside>
             </div>
           </section>
 
