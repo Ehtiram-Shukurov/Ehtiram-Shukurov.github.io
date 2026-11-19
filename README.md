@@ -1,6 +1,6 @@
-# Ehtiram Shukurov — Portfolio
+# Ehtiram (Ezra) Shukurov: Portfolio
 
-Personal portfolio for software engineering, web development, AI integrations, graphics, and VR/XR research.
+Personal portfolio: XR research (MS thesis on virtual evaluator realism and stress), software engineering, graphics, and VR projects.
 
 **Live site:** [ehtiram-shukurov.github.io](https://ehtiram-shukurov.github.io/)
 
@@ -22,7 +22,7 @@ npm run build
 
 ## Content
 
-- `src/content.js`: English and Azerbaijani copy, projects, experience, and skills.
+- `src/content.js`: English and Azerbaijani copy, thesis card, projects, experience, and skills. `SHOWCASE_LIVE` shows the thesis project page link once that page is public.
 - `src/App.css`: styles for desktop and mobile, including reduced-motion support.
 - `public/resume.pdf`: current résumé, available at `/resume.pdf`.
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { CONTENT } from "./content";
+import { CONTENT, SHOWCASE_URL, SHOWCASE_LIVE } from "./content";
 import "./App.css";
 import Background from './Background';
 import logo from '/umn_logo.jpeg';
@@ -95,7 +95,7 @@ const MailIcon = () => (
   </svg>
 );
 
-const NAV_IDS = ["about", "projects", "experience", "education", "skills"];
+const NAV_IDS = ["about", "research", "projects", "experience", "education", "skills"];
 
 const Para = ({ parts }) => (
   <p className="about-p">
@@ -155,7 +155,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = `Ehtiram Shukurov | ${CONTENT[lang].role}`;
+    document.title = `Ehtiram (Ezra) Shukurov | ${CONTENT[lang].role}`;
   }, [lang]);
 
   useEffect(() => {
@@ -214,8 +214,9 @@ export default function Portfolio() {
           </div>
 
           <div>
-            <h1 className="p-name">Ehtiram Shukurov</h1>
+            <h1 className="p-name">Ehtiram <span className="p-nick">(Ezra)</span> Shukurov</h1>
             <div className="p-role">{c.role}</div>
+            <div className="p-affil">{c.affiliation}</div>
             <div className="p-tagline">{c.tagline}</div>
             <div className="status-badge"><span className="pulse-ring" />{c.status}</div>
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="sidebar-resume">{c.resume} <span aria-hidden="true">↗</span></a>
@@ -240,6 +241,37 @@ export default function Portfolio() {
           <section id="about" className="p-section">
             <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("about")]}</h2>
             {c.about.map((parts, i) => <Para key={i} parts={parts} />)}
+          </section>
+
+          <section id="research" className="p-section">
+            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("research")]}</h2>
+            <article className="research-card">
+              <figure className="research-figure">
+                <img className="research-img" src={c.research.image} alt={c.research.imageAlt} />
+                <figcaption className="research-caption">{c.research.caption}</figcaption>
+              </figure>
+              <div className="research-body">
+                <div className="proj-sub">{c.research.sub}</div>
+                <h3 className="research-title">
+                  {c.research.title}
+                  <span className="badge-progress">{c.research.badge}</span>
+                </h3>
+                <p className="proj-desc">{c.research.desc}</p>
+                <dl className="research-facts">
+                  {c.research.facts.map(([k, v]) => (
+                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                  ))}
+                </dl>
+                <p className="proj-contribution"><strong>{c.research.builtLabel}</strong>{c.research.built}</p>
+                <p className="research-status">{c.research.status}</p>
+                <div className="tags">{c.research.tags.map((t, j) => <TagPill key={j} label={t} />)}</div>
+                {SHOWCASE_LIVE && (
+                  <div className="proj-links">
+                    <a href={SHOWCASE_URL} target="_blank" rel="noreferrer" className="proj-link">{c.research.link} <span aria-hidden="true">↗</span></a>
+                  </div>
+                )}
+              </div>
+            </article>
           </section>
 
           <section id="projects" className="p-section">
