@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { CONTENT, SHOWCASE_URL, SHOWCASE_LIVE } from "./content";
+import { CONTENT, SHOWCASE_URL, SHOWCASE_LIVE, HERO_PHOTO } from "./content";
 import "./App.css";
 import Background from './Background';
 import logo from '/umn_logo.jpeg';
@@ -149,8 +149,8 @@ const GHIcon = () => (
 export default function Portfolio() {
   const [active, setActive] = useState("about");
   const [lang, setLang] = useState("en");
-  const mainRef = useRef(null);
   const wrapRef = useRef(null);
+  const barRef = useRef(null);
   const c = CONTENT[lang];
 
   useEffect(() => {
@@ -159,25 +159,20 @@ export default function Portfolio() {
   }, [lang]);
 
   useEffect(() => {
-    const main = mainRef.current;
     const updateActive = () => {
-      const desktop = window.matchMedia("(min-width: 881px)").matches;
-      const rootTop = desktop ? main.getBoundingClientRect().top : 0;
+      const offset = (barRef.current?.offsetHeight || 64) + 70;
       let current = NAV_IDS[0];
       for (const id of NAV_IDS) {
         const section = document.getElementById(id);
-        if (section.getBoundingClientRect().top - rootTop <= 120) current = id;
+        if (section && section.getBoundingClientRect().top <= offset) current = id;
       }
-      const atBottom = desktop
-        ? main.scrollTop + main.clientHeight >= main.scrollHeight - 20
-        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 20;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 20;
       setActive(atBottom ? "skills" : current);
     };
-    main.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
     window.addEventListener("resize", updateActive);
     return () => {
-      main.removeEventListener("scroll", updateActive);
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
@@ -191,60 +186,67 @@ export default function Portfolio() {
 
   const scrollTo = (id) => {
     const element = document.getElementById(id);
-    const main = mainRef.current;
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-    if (window.matchMedia("(min-width: 881px)").matches) {
-      main.scrollTo({ top: main.scrollTop + element.getBoundingClientRect().top - main.getBoundingClientRect().top - 64, behavior });
-    } else {
-      window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 24, behavior });
-    }
+    const offset = (barRef.current?.offsetHeight || 64) + 16;
+    window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - offset, behavior });
   };
 
   return (
     <>
       <a className="skip-link" href="#main-content">{lang === "en" ? "Skip to content" : "Məzmuna keç"}</a>
       <Background />
-      <div className="portfolio" ref={wrapRef} onMouseMove={handleMouseMove} >
+      <div className="portfolio" ref={wrapRef} onMouseMove={handleMouseMove}>
 
-        <aside className="sidebar">
-          <div className="lang-toggle" aria-label={lang === "en" ? "Language" : "Dil"}>
-            <button className={`lang-btn${lang === "en" ? " on" : ""}`} aria-label="English" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
-            <span className="lang-sep">|</span>
-            <button className={`lang-btn${lang === "az" ? " on" : ""}`} aria-label="Azərbaycan dili" aria-pressed={lang === "az"} onClick={() => setLang("az")}>AZ</button>
-          </div>
-
-          <div>
-            <h1 className="p-name">Ehtiram <span className="p-nick">(Ezra)</span> Shukurov</h1>
-            <div className="p-role">{c.role}</div>
-            <div className="p-affil">{c.affiliation}</div>
-            <div className="p-tagline">{c.tagline}</div>
-            <div className="status-badge"><span className="pulse-ring" />{c.status}</div>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="sidebar-resume">{c.resume} <span aria-hidden="true">↗</span></a>
-            <nav aria-label={lang === "en" ? "Sections" : "Bölmələr"}>
+        <header className="topbar" ref={barRef}>
+          <div className="topbar-in">
+            <a className="brand" href="#about" onClick={(event) => { event.preventDefault(); scrollTo("about"); }}>Ehtiram <span className="brand-nick">(Ezra)</span> Shukurov</a>
+            <nav className="topnav" aria-label={lang === "en" ? "Sections" : "Bölmələr"}>
               {NAV_IDS.map((id, i) => (
                 <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={`nav-item${active === id ? " active" : ""}`} onClick={(event) => { event.preventDefault(); scrollTo(id); }}>
-                  <span className="nav-line" />{c.navLabels[i]}
+                  {c.navLabels[i]}
                 </a>
               ))}
             </nav>
+            <div className="lang-toggle" aria-label={lang === "en" ? "Language" : "Dil"}>
+              <button className={`lang-btn${lang === "en" ? " on" : ""}`} aria-label="English" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+              <span className="lang-sep">|</span>
+              <button className={`lang-btn${lang === "az" ? " on" : ""}`} aria-label="Azərbaycan dili" aria-pressed={lang === "az"} onClick={() => setLang("az")}>AZ</button>
+            </div>
           </div>
+        </header>
 
-          <div className="socials">
-            <a href="https://github.com/Ehtiram-Shukurov" target="_blank" rel="noreferrer" aria-label={c.socialLabels.github} className="social-link"><GHIcon /></a>
-            <a href="https://www.linkedin.com/in/ehtiram-shukurov/" target="_blank" rel="noreferrer" aria-label={c.socialLabels.linkedin} className="social-link"><LIIcon /></a>
-            <a href="mailto:shukurovehtiram29@gmail.com" aria-label={c.socialLabels.email} className="social-link"><MailIcon /></a>
-          </div>
-        </aside>
-
-        <main id="main-content" tabIndex={-1} className="p-main" ref={mainRef}>
+        <main id="main-content" tabIndex={-1} className="page">
 
           <section id="about" className="p-section">
-            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("about")]}</h2>
-            {c.about.map((parts, i) => <Para key={i} parts={parts} />)}
+            <div className={`hero${HERO_PHOTO ? " has-photo" : ""}`}>
+              <div className="hero-text">
+                <h1 className="p-name">Ehtiram <span className="p-nick">(Ezra)</span> Shukurov</h1>
+                <div className="p-role">{c.role}</div>
+                <div className="p-affil">{c.affiliation}</div>
+                {c.about.slice(0, 2).map((parts, i) => <Para key={i} parts={parts} />)}
+                <div className="hero-actions">
+                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary">{c.resume} <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/Ehtiram-Shukurov" target="_blank" rel="noreferrer" aria-label={c.socialLabels.github} className="icon-btn"><GHIcon /></a>
+                  <a href="https://www.linkedin.com/in/ehtiram-shukurov/" target="_blank" rel="noreferrer" aria-label={c.socialLabels.linkedin} className="icon-btn"><LIIcon /></a>
+                  <a href="mailto:shukurovehtiram29@gmail.com" aria-label={c.socialLabels.email} className="icon-btn"><MailIcon /></a>
+                </div>
+                <div className="status-badge"><span className="pulse-ring" />{c.status}</div>
+              </div>
+              {HERO_PHOTO && <img className="hero-photo" src={HERO_PHOTO} alt="Ehtiram (Ezra) Shukurov" />}
+            </div>
+
+            <div className="updates">
+              <h2 className="block-title">{c.updatesTitle}</h2>
+              <ul className="updates-list">
+                {c.updates.map(([date, text]) => (
+                  <li key={date + text}><span className="upd-date">{date}</span><span className="upd-text">{text}</span></li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           <section id="research" className="p-section">
-            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("research")]}</h2>
+            <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("research")]}</h2>
             <article className="research-card">
               <figure className="research-figure">
                 <img className="research-img" src={c.research.image} alt={c.research.imageAlt} />
@@ -272,14 +274,24 @@ export default function Portfolio() {
                 )}
               </div>
             </article>
+
+            <h3 className="block-title interests-title">{c.interestsTitle}</h3>
+            <div className="interests">
+              {c.interests.map(([title, desc]) => (
+                <div className="interest-card" key={title}>
+                  <h4>{title}</h4>
+                  <p>{desc}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section id="projects" className="p-section">
-            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("projects")]}</h2>
+            <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("projects")]}</h2>
             <p className="project-intro">{c.projectIntro}</p>
             <div className="proj-list">
               {c.projects.map((p) => (
-                <article key={p.id} className={`proj-card${p.featured ? " featured" : ""}`}>
+                <article key={p.id} className="proj-card">
                   {p.cover === "dimension" && (
                     <div className="dimension-cover" aria-hidden="true">
                       <span className="dimension-name">Dimension<span>.</span></span>
@@ -293,10 +305,7 @@ export default function Portfolio() {
                   )}
                   <div className="proj-content">
                     <div className="proj-sub">{p.sub}</div>
-                    <h3 className="proj-title">
-                      {p.title}
-                      {p.inProgress && <span className="badge-progress">{c.badges.progress}</span>}
-                    </h3>
+                    <h3 className="proj-title">{p.title}</h3>
                     <p className="proj-desc">{p.desc}</p>
                     {p.contribution && <p className="proj-contribution"><strong>{c.contribution}</strong>{p.contribution}</p>}
                     <div className="tags">{p.tags.map((t, j) => <TagPill key={j} label={t} />)}</div>
@@ -322,7 +331,7 @@ export default function Portfolio() {
           </section>
 
           <section id="experience" className="p-section">
-            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("experience")]}</h2>
+            <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("experience")]}</h2>
             <div className="exp-list">
               {c.experience.map((e, i) => (
                 <div key={i} className="exp-item">
@@ -339,7 +348,7 @@ export default function Portfolio() {
           </section>
 
           <section id="education" className="p-section">
-            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("education")]}</h2>
+            <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("education")]}</h2>
             <div className="exp-list">
               {c.education.map((e, i) => (
                 <div key={i} className="exp-item">
@@ -359,7 +368,7 @@ export default function Portfolio() {
           </section>
 
           <section id="skills" className="p-section">
-            <h2 className="section-label">{c.navLabels[NAV_IDS.indexOf("skills")]}</h2>
+            <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("skills")]}</h2>
             {c.skillGroups.map(([label, items]) => <div className="skill-group" key={label}>
               <h3 className="skill-cat-label">{label}</h3>
               <div className="skills-grid">{items.map(item => <SkillBadge key={item} label={item} />)}</div>

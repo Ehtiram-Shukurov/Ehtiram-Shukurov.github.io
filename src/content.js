@@ -6,6 +6,10 @@ const RAW = 'https://raw.githubusercontent.com/Ehtiram-Shukurov';
 export const SHOWCASE_URL = 'https://ehtiram-shukurov.github.io/virtual-evaluator-showcase/';
 export const SHOWCASE_LIVE = false;
 
+// Hero photo. Leave empty for now. When ready, put the image in public/images/
+// and set the path here, for example: '/images/ezra.jpg'
+export const HERO_PHOTO = '';
+
 const projectLinks = {
   dimension: { github: `${GH}/movie-ratings-scrollytelling`, live: 'https://ehtiram-shukurov.github.io/movie-ratings-scrollytelling/', cover: 'dimension', tags: ['SvelteKit', 'D3.js', 'TypeScript'] },
   resilience: { github: `${GH}/ResilienceProtocol`, demo: 'https://drive.google.com/file/d/1-g529OeXJKjoKnbQD4IJj7RUHxDDUOUf/view?usp=sharing', image: `${RAW}/ResilienceProtocol/main/media/screenshots/thumbnail.png`, tags: ['Unreal Engine 5', 'MetaHuman', 'Blueprints', 'VR', 'AI'], featured: true },
@@ -34,6 +38,20 @@ export const CONTENT = {
   en: {
     role: 'XR Researcher & Software Engineer',
     affiliation: 'University of Minnesota · XR & Perception Lab',
+    updatesTitle: 'Recent Updates',
+    updates: [
+      ['Nov 2026', 'Built the evaluator animation for both thesis groups, the MetaHuman and the Rocketbox, from one recorded performance.'],
+      ['Oct 2026', 'Submitted the thesis study protocol for IRB review.'],
+      ['Sep 2026', 'Started as a software engineering intern at IPMD.'],
+      ['Jan 2026', 'Joined the XR & Perception Lab as a graduate researcher.'],
+    ],
+    interestsTitle: 'Research Interests',
+    interests: [
+      ['Virtual humans and stress', 'How the look and behavior of a virtual person change how stressed people feel, starting with my thesis on virtual evaluators.'],
+      ['Interaction and creative tools in VR', 'Drawing and animating in 3D, like Living Strokes, where recorded motion makes strokes move through a custom shader.'],
+      ['Mixed reality for training', 'Simulations that teach hard physical skills, like steering a catheter through vessels in the thrombectomy prototype, and VR that induces stress on purpose in Resilience Protocol.'],
+      ['Study software and measurement', 'The task engines, logging, motion capture pipelines and sensor setups that make human studies in VR repeatable.'],
+    ],
     tagline: "I build VR systems and research whether a virtual evaluator's realism changes stress.",
     status: 'Open to research and engineering opportunities',
     navLabels: ['About', 'Research', 'Projects', 'Experience', 'Education', 'Skills'],
@@ -94,6 +112,20 @@ export const CONTENT = {
   az: {
     role: 'XR Tədqiqatçısı və Proqram Mühəndisi',
     affiliation: 'Minnesota Universiteti · XR və Qavrayış Laboratoriyası',
+    updatesTitle: 'Son Yeniliklər',
+    updates: [
+      ['Noy 2026', 'Dissertasiyanın hər iki qrupu, MetaHuman və Rocketbox üçün, bir qeydə alınmış ifadan qiymətləndirici animasiyasını hazırladım.'],
+      ['Okt 2026', 'Dissertasiya tədqiqat protokolunu IRB baxışına təqdim etdim.'],
+      ['Sen 2026', 'IPMD-də proqram mühəndisliyi üzrə təcrübəçi kimi işə başladım.'],
+      ['Yan 2026', 'XR və Qavrayış Laboratoriyasına magistr tədqiqatçısı kimi qoşuldum.'],
+    ],
+    interestsTitle: 'Tədqiqat Maraqları',
+    interests: [
+      ['Virtual insanlar və stress', 'Virtual insanın görünüşü və davranışının insanların hiss etdiyi stressi necə dəyişdiyi, virtual qiymətləndiricilər haqqında dissertasiyamdan başlayaraq.'],
+      ['VR-də qarşılıqlı əlaqə və yaradıcı alətlər', '3D-də rəsm və animasiya, məsələn Living Strokes, burada qeydə alınmış hərəkət fırça izlərini xüsusi shader vasitəsilə hərəkət etdirir.'],
+      ['Təlim üçün qarışıq reallıq', 'Çətin fiziki bacarıqları öyrədən simulyasiyalar, məsələn trombektomiya prototipində kateteri damarlarda irəlilətmək, və Resilience Protocol-da qəsdən stress yaradan VR.'],
+      ['Tədqiqat proqramı və ölçmə', 'VR-də insan tədqiqatlarını təkrarlana bilən edən tapşırıq mühərrikləri, qeyd sistemləri, hərəkət qeydi xətləri və sensor qurğuları.'],
+    ],
     tagline: 'VR sistemləri qururam və virtual qiymətləndiricinin realizminin stressi dəyişib-dəyişmədiyini araşdırıram.',
     status: 'Tədqiqat və mühəndislik imkanlarına açığam',
     navLabels: ['Haqqımda', 'Tədqiqat', 'Layihələr', 'Təcrübə', 'Təhsil', 'Bacarıqlar'],
