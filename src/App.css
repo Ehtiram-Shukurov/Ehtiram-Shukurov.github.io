@@ -47,7 +47,7 @@ a { text-decoration: none; color: inherit; }
 .lang-sep { color: var(--line); user-select: none; }
 
 /* ── Page ── */
-.page { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: calc(var(--bar-h) + 80px) clamp(20px, 3.2vw, 48px) 140px; min-width: 0; }
+.page { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: calc(var(--bar-h) + 80px) clamp(20px, 3.2vw, 48px) 96px; min-width: 0; }
 .p-section { margin-bottom: 136px; scroll-margin-top: calc(var(--bar-h) + 16px); }
 .p-section:last-child { margin-bottom: 0; }
 .section-title { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: var(--heading); margin-bottom: 40px; }
@@ -209,3 +209,66 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-o
 }
 
 .research-body .proj-links { margin-top: 24px; padding-top: 0; }
+
+
+/* ===== Pass 6: comparison slider, hero entrance, timeline, honors, footer ===== */
+
+/* Comparison slider: the thesis question in one gesture */
+.compare { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #050c17; user-select: none; -webkit-user-select: none; }
+.compare-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; pointer-events: none; }
+.compare-top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 18px rgba(0,0,0,0.45); pointer-events: none; }
+.compare-handle span { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: rgba(7,16,31,0.78); border: 2px solid #fff; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,0.4); }
+.compare-handle svg { width: 22px; height: 22px; }
+.compare-label, .compare-hint { position: absolute; padding: 6px 14px; border-radius: 999px; background: rgba(7,16,31,0.74); color: #f1f5f9; font-size: 0.92rem; font-weight: 700; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.compare-label { top: 18px; }
+.compare-label.left { left: 18px; }
+.compare-label.right { right: 18px; }
+.compare-hint { bottom: 18px; left: 50%; transform: translateX(-50%); font-weight: 400; transition: opacity .5s ease; white-space: nowrap; }
+.compare.touched .compare-hint { opacity: 0; }
+.compare-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:focus-within .compare-handle span { outline: 3px solid var(--acc); outline-offset: 3px; }
+
+/* Hero: one entrance moment */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-text > *, .hero-side { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+.hero-text > *:nth-child(1) { animation-delay: .05s; }
+.hero-text > *:nth-child(2) { animation-delay: .14s; }
+.hero-text > *:nth-child(3) { animation-delay: .2s; }
+.hero-text > *:nth-child(4) { animation-delay: .28s; }
+.hero-text > *:nth-child(5) { animation-delay: .34s; }
+.hero-text > *:nth-child(6) { animation-delay: .42s; }
+.hero-text > *:nth-child(7) { animation-delay: .48s; }
+.hero-side { animation-delay: .5s; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--line); color: var(--heading); font-size: 0.98rem; font-weight: 700; transition: border-color .2s, background .2s; }
+.btn-secondary:hover { border-color: var(--muted); background: rgba(255,255,255,0.04); }
+
+/* Experience and education as a timeline */
+.exp-list { position: relative; border-top: none; }
+.exp-list::before { content: ''; position: absolute; left: 23px; top: 34px; bottom: 34px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, rgba(108,184,236,0.7), rgba(108,184,236,0.08)); }
+.exp-item { border-bottom: none; padding: 22px 0; }
+.exp-logo { position: relative; z-index: 1; }
+.exp-logo > * { box-shadow: 0 0 0 6px rgba(7,16,31,0.9); border-radius: 8px; }
+
+/* Honors */
+.honors-title { margin-top: 56px; }
+.honors { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.honors li { display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 12px; background: rgba(13,26,45,0.7); }
+.honor-t { font-weight: 700; color: var(--heading); }
+.honor-d { font-size: 0.95rem; color: var(--muted); line-height: 1.55; }
+
+/* Footer */
+.site-footer { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 28px clamp(20px, 3.2vw, 48px) 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line-soft); }
+
+@media (max-width: 880px) {
+  .honors { grid-template-columns: 1fr; }
+  .compare { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+  .compare-label, .compare-hint { font-size: 0.8rem; padding: 5px 10px; }
+  .compare-label { top: 10px; }
+  .compare-label.left { left: 10px; }
+  .compare-label.right { right: 10px; }
+  .compare-hint { bottom: 10px; }
+  .compare-handle span { width: 38px; height: 38px; }
+}

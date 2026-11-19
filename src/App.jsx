@@ -1,8 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { CONTENT, SHOWCASE_URL, SHOWCASE_LIVE, HERO_PHOTO } from "./content";
 import "./App.css";
-import Background from './Background';
 import logo from '/umn_logo.jpeg';
+
+// The 3D background loads after the page, so text shows up right away.
+const Background = lazy(() => import('./Background'));
 
 const DBASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
 
@@ -130,6 +132,29 @@ const SkillBadge = ({ label }) => {
   );
 };
 
+const CompareSlider = ({ left, right, leftLabel, rightLabel, hint, aria }) => {
+  const [pos, setPos] = useState(50);
+  const [touched, setTouched] = useState(false);
+  return (
+    <div className={`compare${touched ? " touched" : ""}`} style={{ "--pos": `${pos}%` }}>
+      <img className="compare-img" src={right} alt={rightLabel} draggable="false" />
+      <img className="compare-img compare-top" src={left} alt={leftLabel} draggable="false" />
+      <div className="compare-handle" aria-hidden="true">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" /></svg>
+        </span>
+      </div>
+      <span className="compare-label left">{leftLabel}</span>
+      <span className="compare-label right">{rightLabel}</span>
+      <span className="compare-hint" aria-hidden="true">{hint}</span>
+      <input
+        className="compare-range" type="range" min="0" max="100" value={pos} aria-label={aria}
+        onChange={(event) => { setPos(Number(event.target.value)); setTouched(true); }}
+      />
+    </div>
+  );
+};
+
 export default function Portfolio() {
   const [active, setActive] = useState("about");
   const [lang, setLang] = useState("en");
@@ -178,7 +203,7 @@ export default function Portfolio() {
   return (
     <>
       <a className="skip-link" href="#main-content">{lang === "en" ? "Skip to content" : "Məzmuna keç"}</a>
-      <Background />
+      <Suspense fallback={null}><Background /></Suspense>
       <div className="portfolio" ref={wrapRef} onMouseMove={handleMouseMove}>
 
         <header className="topbar" ref={barRef}>
@@ -209,7 +234,8 @@ export default function Portfolio() {
                 <div className="p-affil">{c.affiliation}</div>
                 {c.about.slice(0, 2).map((parts, i) => <Para key={i} parts={parts} />)}
                 <div className="hero-actions">
-                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary">{c.resume} <span aria-hidden="true">↗</span></a>
+                  <a href="#research" className="btn-primary" onClick={(event) => { event.preventDefault(); scrollTo("research"); }}>{c.heroThesis}</a>
+                  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary">{c.resume} <span aria-hidden="true">↗</span></a>
                   <a href="https://github.com/Ehtiram-Shukurov" target="_blank" rel="noreferrer" aria-label={c.socialLabels.github} className="icon-btn"><GHIcon /></a>
                   <a href="https://www.linkedin.com/in/ehtiram-shukurov/" target="_blank" rel="noreferrer" aria-label={c.socialLabels.linkedin} className="icon-btn"><LIIcon /></a>
                   <a href="mailto:shukurovehtiram29@gmail.com" aria-label={c.socialLabels.email} className="icon-btn"><MailIcon /></a>
@@ -234,7 +260,7 @@ export default function Portfolio() {
             <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("research")]}</h2>
             <article className="research-card">
               <figure className="research-figure">
-                <img className="research-img" src={c.research.image} alt={c.research.imageAlt} />
+                <CompareSlider left="/images/eval-metahuman.jpg" right="/images/eval-rocketbox.jpg" leftLabel={c.compare.left} rightLabel={c.compare.right} hint={c.compare.hint} aria={c.compare.aria} />
                 <figcaption className="research-caption">{c.research.caption}</figcaption>
               </figure>
               <div className="research-body">
@@ -361,6 +387,12 @@ export default function Portfolio() {
                 </div>
               ))}
             </div>
+            <h3 className="block-title honors-title">{c.honorsTitle}</h3>
+            <ul className="honors">
+              {c.honors.map(([title, detail]) => (
+                <li key={title}><span className="honor-t">{title}</span><span className="honor-d">{detail}</span></li>
+              ))}
+            </ul>
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="resume-link">
               {c.resume} <span>↗</span>
             </a>
@@ -384,6 +416,11 @@ export default function Portfolio() {
           </section>
 
         </main>
+
+        <footer className="site-footer">
+          <span>© {new Date().getFullYear()} Ehtiram (Ezra) Shukurov</span>
+          <span>{c.footer}</span>
+        </footer>
       </div>
     </>
   );

@@ -38,6 +38,16 @@ export const CONTENT = {
   en: {
     role: 'XR Researcher & Software Engineer',
     affiliation: 'University of Minnesota · XR & Perception Lab',
+    heroThesis: 'See my thesis',
+    compare: { left: 'MetaHuman', right: 'Rocketbox', hint: 'Drag to compare', aria: 'Compare the MetaHuman and Rocketbox evaluators' },
+    honorsTitle: 'Honors and Funding',
+    honors: [
+      ['Azerbaijan State Scholarship Program', 'Full funding for the MS at the University of Minnesota'],
+      ['SABAH Groups honors program', 'Azerbaijan Technical University, admitted by exam'],
+      ['Huawei Seeds for the Future, 2022', 'One of 4 students selected from Azerbaijan Technical University'],
+      ['Code Academy honor diploma', 'Final project, an NFT marketplace, chosen for the closing ceremony presentation'],
+    ],
+    footer: 'Built with React and Three.js.',
     updatesTitle: 'Recent Updates',
     updates: [
       ['Nov 2026', 'Built the evaluator animation for both thesis groups, the MetaHuman and the Rocketbox, from one recorded performance.'],
@@ -66,7 +76,7 @@ export const CONTENT = {
       badge: 'In progress',
       image: '/images/thesis-evaluators.jpg',
       imageAlt: 'The MetaHuman evaluator on the left and the Rocketbox evaluator on the right, seated across the same desk in the same virtual meeting room',
-      caption: 'MetaHuman (left) and Rocketbox (right). Same room, same recorded performance.',
+      caption: 'The same moment of the same recorded performance, on both avatars. The room, desk and clipboard are identical, only the evaluator changes.',
       desc: 'Participants do mental arithmetic in a virtual meeting room on a Meta Quest 3. One group is watched by a MetaHuman evaluator, one by a Rocketbox evaluator, and one by nobody. By design, both evaluators play the same recorded movements and voice, so the comparison is about how the evaluator looks and not what he does.',
       facts: [
         ['Groups', 'MetaHuman, Rocketbox, no evaluator'],
@@ -120,6 +130,16 @@ export const CONTENT = {
   az: {
     role: 'XR Tədqiqatçısı və Proqram Mühəndisi',
     affiliation: 'Minnesota Universiteti · XR və Qavrayış Laboratoriyası',
+    heroThesis: 'Dissertasiyama bax',
+    compare: { left: 'MetaHuman', right: 'Rocketbox', hint: 'Müqayisə üçün sürüşdürün', aria: 'MetaHuman və Rocketbox qiymətləndiricilərini müqayisə edin' },
+    honorsTitle: 'Mükafatlar və Maliyyələşmə',
+    honors: [
+      ['Azərbaycan Dövlət Təqaüd Proqramı', 'Minnesota Universitetində magistr təhsili üçün tam maliyyələşmə'],
+      ['SABAH Qrupları fərqlənmə proqramı', 'Azərbaycan Texniki Universiteti, imtahanla qəbul'],
+      ['Huawei Seeds for the Future, 2022', 'Azərbaycan Texniki Universitetindən seçilən 4 tələbədən biri'],
+      ['Code Academy fərqlənmə diplomu', 'Buraxılış layihəsi, NFT marketplace, bağlanış mərasimində təqdimat üçün seçildi'],
+    ],
+    footer: 'React və Three.js ilə hazırlanıb.',
     updatesTitle: 'Son Yeniliklər',
     updates: [
       ['Noy 2026', 'Dissertasiyanın hər iki qrupu, MetaHuman və Rocketbox üçün, bir qeydə alınmış ifadan qiymətləndirici animasiyasını hazırladım.'],
@@ -148,7 +168,7 @@ export const CONTENT = {
       badge: 'Davam edir',
       image: '/images/thesis-evaluators.jpg',
       imageAlt: 'Solda MetaHuman, sağda Rocketbox qiymətləndiricisi, eyni virtual iclas otağında eyni masanın arxasında oturub',
-      caption: 'MetaHuman (solda) və Rocketbox (sağda). Eyni otaq, eyni qeydə alınmış ifa.',
+      caption: 'Eyni qeydə alınmış ifanın eyni anı, hər iki avatarda. Otaq, masa və qovluq eynidir, yalnız qiymətləndirici dəyişir.',
       desc: 'İştirakçılar Meta Quest 3 ilə virtual iclas otağında zehni hesablama aparırlar. Bir qrupa MetaHuman qiymətləndirici, digərinə Rocketbox qiymətləndirici baxır, üçüncü qrupa isə heç kim baxmır. Dizayna görə hər iki qiymətləndirici eyni qeydə alınmış hərəkətləri və səsi oynayır, buna görə müqayisə onun nə etdiyinə yox, necə göründüyünə aiddir.',
       facts: [
         ['Qruplar', 'MetaHuman, Rocketbox, qiymətləndiricisiz'],
