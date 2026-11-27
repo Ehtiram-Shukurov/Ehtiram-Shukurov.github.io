@@ -263,7 +263,9 @@ export default function Portfolio() {
                 <div className="p-affil">{c.affiliation}</div>
                 {c.about.slice(0, 2).map((parts, i) => <Para key={i} parts={parts} />)}
                 <div className="hero-actions">
-                  <a href="#research" className="btn-primary" onClick={(event) => { event.preventDefault(); scrollTo("research"); }}>{c.heroThesis}</a>
+                  {SHOWCASE_LIVE
+                    ? <a href={SHOWCASE_URL} className="btn-primary">{c.heroThesis}</a>
+                    : <a href="#research" className="btn-primary" onClick={(event) => { event.preventDefault(); scrollTo("research"); }}>{c.heroThesis}</a>}
                   <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary">{c.resume} <span aria-hidden="true">↗</span></a>
                   <a href="https://github.com/Ehtiram-Shukurov" target="_blank" rel="noreferrer" aria-label={c.socialLabels.github} className="icon-btn"><GHIcon /></a>
                   <a href="https://www.linkedin.com/in/ehtiram-shukurov/" target="_blank" rel="noreferrer" aria-label={c.socialLabels.linkedin} className="icon-btn"><LIIcon /></a>

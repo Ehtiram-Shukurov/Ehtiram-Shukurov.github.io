@@ -37,8 +37,8 @@ export const CONTENT = {
     affiliation: 'MS Computer Science, University of Minnesota · XR & Perception Lab',
     navLabels: ['About', 'Research', 'Projects', 'Experience', 'Education', 'Skills'],
     about: [
-      [{ t: "I started my master's interested in game development, and then Professor Victoria Interrante's VR and 3D Interaction course changed that. In VR people stand inside a scene and react to it as if it were real, even when they know it isn't. " }, { t: 'That reaction is what I want to understand, and stress most of all.', s: 'b' }],
-      [{ t: 'For my thesis I ask whether a virtual person has to look real to stress you out. I built the study in Unreal Engine, recorded the evaluator\u2019s voice and movements myself, and now two very different avatars play that one performance.' }],
+      [{ t: "I'm a computer science MS student at the University of Minnesota, working in the XR & Perception Lab with Prof. Victoria Interrante. " }, { t: 'I study how virtual humans and virtual environments affect the people inside them, and I build the systems to test it.', s: 'b' }],
+      [{ t: 'My thesis asks whether a virtual evaluator has to look real to make you stressed. I built the study in Unreal Engine 5 for Meta Quest 3, from the task engine to the animated evaluators. I have also built a mixed reality thrombectomy training prototype and a VR escape game designed to induce stress.' }],
     ],
     interestsTitle: 'Research interests',
     interests: [
@@ -58,7 +58,7 @@ export const CONTENT = {
       imageAlt: 'The MetaHuman evaluator and the Rocketbox evaluator at the same desk, shown one wiping into the other',
       desc: 'Participants solve timed arithmetic on a Meta Quest 3 while a MetaHuman evaluator, a Rocketbox evaluator or nobody sits across the table. Both evaluators play the same voice and movements, so the intended difference is only how they look.',
       statusLabel: 'Status',
-      status: 'The protocol is under IRB review and data collection is planned for Spring 2027, so there are no results yet.',
+      status: 'The protocol is under IRB review, with data collection planned for Spring 2027.',
       link: 'Project page',
       tags: researchTags,
     },
@@ -113,8 +113,8 @@ export const CONTENT = {
     affiliation: 'Minnesota Universiteti, kompüter elmləri üzrə magistratura · XR və Qavrayış Laboratoriyası',
     navLabels: ['Haqqımda', 'Tədqiqat', 'Layihələr', 'Təcrübə', 'Təhsil', 'Bacarıqlar'],
     about: [
-      [{ t: 'Magistraturaya oyun hazırlamağa maraq göstərərək başladım, sonra Professor Victoria Interrante-nin VR və 3D qarşılıqlı əlaqə kursu bunu dəyişdi. VR-də insan səhnənin içində dayanır və onun real olmadığını bilsə də, ona real kimi reaksiya verir. ' }, { t: 'Mən məhz bu reaksiyanı, ən çox da stressi başa düşmək istəyirəm.', s: 'b' }],
-      [{ t: 'Dissertasiyamda soruşuram: insanı stresə salmaq üçün virtual adam real görünməlidirmi? Tədqiqatı Unreal Engine-də qurmuşam, qiymətləndiricinin səsini və hərəkətlərini özüm yazmışam və indi bir-birindən çox fərqli iki avatar həmin eyni ifanı oynayır.' }],
+      [{ t: 'Minnesota Universitetində kompüter elmləri üzrə magistr tələbəsiyəm, XR və Qavrayış Laboratoriyasında Prof. Victoria Interrante ilə işləyirəm. ' }, { t: 'Virtual insanların və virtual mühitlərin onların içində olan adamlara necə təsir etdiyini araşdırıram və bunu yoxlamaq üçün sistemlər qururam.', s: 'b' }],
+      [{ t: 'Dissertasiyam belə bir sual verir: insanı stresə salmaq üçün virtual qiymətləndirici real görünməlidirmi? Tədqiqatı Meta Quest 3 üçün Unreal Engine 5-də qurmuşam, tapşırıq mühərrikindən animasiyalı qiymətləndiricilərə qədər. Bundan əlavə, qarışıq reallıqda trombektomiya təlim prototipi və stress yaratmaq üçün hazırlanmış VR qaçış oyunu qurmuşam.' }],
     ],
     interestsTitle: 'Tədqiqat maraqları',
     interests: [
@@ -134,7 +134,7 @@ export const CONTENT = {
       imageAlt: 'Eyni masa arxasında MetaHuman və Rocketbox qiymətləndiriciləri, biri digərinə keçir',
       desc: 'İştirakçılar Meta Quest 3 ilə vaxt məhdudiyyəti olan hesablamaları həll edirlər. Masanın qarşı tərəfində MetaHuman qiymətləndirici, Rocketbox qiymətləndirici oturur, ya da heç kim oturmur. Hər iki qiymətləndirici eyni səsi və eyni hərəkətləri oynadır, buna görə nəzərdə tutulan yeganə fərq onların görünüşüdür.',
       statusLabel: 'Vəziyyət',
-      status: 'Protokol etika komissiyasının (IRB) baxışındadır, məlumat toplanması 2027-ci ilin yazında planlaşdırılır, ona görə hələ nəticə yoxdur.',
+      status: 'Protokol etika komissiyasının (IRB) baxışındadır, məlumat toplanması 2027-ci ilin yazında planlaşdırılır.',
       link: 'Layihə səhifəsi',
       tags: researchTags,
     },
