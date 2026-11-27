@@ -22,9 +22,9 @@ npm run build
 
 ## Content
 
-- `src/content.js`: English and Azerbaijani copy, thesis card, projects, experience, and skills. `SHOWCASE_LIVE` shows the thesis project page link once that page is public.
+- `src/content.js`: English and Azerbaijani copy, research card, projects, experience, and skills. `SHOWCASE_LIVE` shows the thesis project page link once that page is public.
 - `src/App.css`: styles for desktop and mobile, including reduced-motion support.
-- `public/resume.pdf`: current résumé, available at `/resume.pdf`.
+- `public/cv.pdf`: current CV, available at `/cv.pdf` (`/resume.pdf` is the same file for old links).
 
 ## Deployment
 
@@ -34,6 +34,3 @@ npm run deploy
 
 This builds the project and publishes `dist` to the `gh-pages` branch. Keep source changes on `main` so the live build can be reproduced.
 
----
-
-*Original design and content put together with the help of Claude (Anthropic).*

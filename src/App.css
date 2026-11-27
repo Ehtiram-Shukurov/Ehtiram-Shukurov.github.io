@@ -426,3 +426,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-o
   .proj-content { padding: 18px; }
   .updates-list li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ===== CV pass: simpler hero side, compact research, experience bullets ===== */
+.interest-list { list-style: none; border-top: 1px solid var(--line); }
+.interest-list li { padding: 14px 0; border-bottom: 1px solid var(--line-soft); color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+.research-card.compact { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
+.research-media { display: block; padding: 18px 0 18px 18px; }
+.research-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.research-card.compact .research-title { font-size: 1.25rem; margin: 6px 0 12px; }
+.research-card.compact .research-desc { font-size: 0.95rem; margin-bottom: 14px; }
+.research-card.compact .research-status { font-size: 0.92rem; margin: 0 0 14px; padding-top: 14px; }
+.exp-points { max-width: 78ch; margin-top: 2px; }
+.exp-points li { font-size: 0.94rem; margin-bottom: 6px; }
+.hero-side { padding-top: 0; }
+@media (max-width: 880px) {
+  .research-card.compact { grid-template-columns: 1fr; }
+  .research-media { padding: 14px 14px 0; }
+}
