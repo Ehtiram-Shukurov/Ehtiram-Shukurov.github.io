@@ -34,10 +34,10 @@ export const CONTENT = {
     firstName: 'Ehtiram',
     lastName: 'Shukurov',
     role: 'XR Researcher & Software Engineer',
-    affiliation: 'MS Computer Science, University of Minnesota · XR & Perception Lab',
+    affiliation: 'MS Computer Science, University of Minnesota',
     navLabels: ['About', 'Research', 'Projects', 'Experience', 'Education', 'Skills'],
     about: [
-      [{ t: "I'm a computer science MS student at the University of Minnesota, working in the XR & Perception Lab with Prof. Victoria Interrante. " }, { t: 'I study how virtual humans and virtual environments affect the people inside them, and I build the systems to test it.', s: 'b' }],
+      [{ t: "I'm a computer science MS student at the University of Minnesota, advised by Prof. Victoria Interrante. " }, { t: 'I study how virtual humans and virtual environments affect the people inside them, and I build the systems to test it.', s: 'b' }],
       [{ t: 'My thesis asks whether a virtual evaluator has to look real to make you stressed. I built the study in Unreal Engine 5 for Meta Quest 3, from the task engine to the animated evaluators. I have also built a mixed reality thrombectomy training prototype and a VR escape game designed to induce stress.' }],
     ],
     interestsTitle: 'Research interests',
@@ -68,7 +68,7 @@ export const CONTENT = {
         'Raised frame rate on integrated graphics by about 75% in controlled tests and more than halved artwork memory.',
         "Built a browser tool that reads a mood from a robot's light color in video and plays a matching song.",
       ] },
-      { period: 'Spring 2026 to Present', role: 'Graduate Researcher', org: 'XR & Perception Lab, University of Minnesota', logo: 'umn', points: [
+      { period: 'Spring 2026 to Present', role: 'Graduate Researcher', org: 'University of Minnesota', logo: 'umn', points: [
         'Designed a three group study with my advisor on virtual evaluator realism and stress.',
         'Built the study system in Unreal Engine 5 for Meta Quest 3: task engine, facial capture and animation, hand input, staff console and logging.',
         'Drafted the IRB protocol, submitted in October 2026 and pending approval.',
@@ -110,10 +110,10 @@ export const CONTENT = {
     firstName: 'Ehtiram',
     lastName: 'Şükürov',
     role: 'XR tədqiqatçısı və proqram mühəndisi',
-    affiliation: 'Minnesota Universiteti, kompüter elmləri üzrə magistratura · XR və Qavrayış Laboratoriyası',
+    affiliation: 'Minnesota Universiteti, kompüter elmləri üzrə magistratura',
     navLabels: ['Haqqımda', 'Tədqiqat', 'Layihələr', 'Təcrübə', 'Təhsil', 'Bacarıqlar'],
     about: [
-      [{ t: 'Minnesota Universitetində kompüter elmləri üzrə magistr tələbəsiyəm, XR və Qavrayış Laboratoriyasında Prof. Victoria Interrante ilə işləyirəm. ' }, { t: 'Virtual insanların və virtual mühitlərin onların içində olan adamlara necə təsir etdiyini araşdırıram və bunu yoxlamaq üçün sistemlər qururam.', s: 'b' }],
+      [{ t: 'Minnesota Universitetində kompüter elmləri üzrə magistr tələbəsiyəm, elmi rəhbərim Prof. Victoria Interrante-dir. ' }, { t: 'Virtual insanların və virtual mühitlərin onların içində olan adamlara necə təsir etdiyini araşdırıram və bunu yoxlamaq üçün sistemlər qururam.', s: 'b' }],
       [{ t: 'Dissertasiyam belə bir sual verir: insanı stresə salmaq üçün virtual qiymətləndirici real görünməlidirmi? Tədqiqatı Meta Quest 3 üçün Unreal Engine 5-də qurmuşam, tapşırıq mühərrikindən animasiyalı qiymətləndiricilərə qədər. Bundan əlavə, qarışıq reallıqda trombektomiya təlim prototipi və stress yaratmaq üçün hazırlanmış VR qaçış oyunu qurmuşam.' }],
     ],
     interestsTitle: 'Tədqiqat maraqları',
@@ -144,7 +144,7 @@ export const CONTENT = {
         'Nəzarət olunan testlərdə inteqrasiya olunmuş qrafikdə kadr sayını təxminən 75% artırdım və əsərlərin yaddaş istifadəsini yarıdan çox azaltdım.',
         'Videoda robotun işıq rəngindən əhval-ruhiyyəni oxuyan və uyğun mahnı çalan brauzer aləti hazırladım.',
       ] },
-      { period: '2026, yaz, davam edir', role: 'Magistr tədqiqatçısı', org: 'XR və Qavrayış Laboratoriyası, Minnesota Universiteti', logo: 'umn', points: [
+      { period: '2026, yaz, davam edir', role: 'Magistr tədqiqatçısı', org: 'Minnesota Universiteti', logo: 'umn', points: [
         'Elmi rəhbərimlə virtual qiymətləndiricinin realizmi və stress barədə üç qruplu tədqiqat dizayn etdim.',
         'Meta Quest 3 üçün Unreal Engine 5-də tədqiqat sistemini qurdum: tapşırıq mühərriki, üz hərəkətlərinin qeydi və animasiya, əl ilə idarəetmə, işçi konsolu və qeyd sistemi.',
         'IRB protokolunun layihəsini hazırladım, 2026-cı ilin oktyabrında təqdim olundu və təsdiq gözlənilir.',
