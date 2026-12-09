@@ -1,10 +1,10 @@
 const GH = 'https://github.com/Ehtiram-Shukurov';
 const RAW = 'https://raw.githubusercontent.com/Ehtiram-Shukurov';
 
-// The thesis project page lives in the virtual-evaluator-showcase repo. It stays hidden
-// until that repo is public and GitHub Pages is on. Then set SHOWCASE_LIVE to true.
+// The thesis project page lives in the virtual-evaluator-showcase repo.
+// Set SHOWCASE_LIVE to false if that page is taken offline.
 export const SHOWCASE_URL = 'https://ehtiram-shukurov.github.io/virtual-evaluator-showcase/';
-export const SHOWCASE_LIVE = false;
+export const SHOWCASE_LIVE = true;
 
 // Hero photo. Leave empty for now. When ready, put the image in public/images/
 // and set the path here, for example: '/images/ezra.jpg'
@@ -12,10 +12,10 @@ export const HERO_PHOTO = '';
 
 const projectLinks = {
   dimension: { github: `${GH}/movie-ratings-scrollytelling`, live: 'https://ehtiram-shukurov.github.io/movie-ratings-scrollytelling/', cover: 'dimension', tags: ['SvelteKit', 'D3.js', 'TypeScript'] },
-  resilience: { github: `${GH}/ResilienceProtocol`, demo: 'https://drive.google.com/file/d/1-g529OeXJKjoKnbQD4IJj7RUHxDDUOUf/view?usp=sharing', image: `${RAW}/ResilienceProtocol/main/media/screenshots/thumbnail.png`, tags: ['Unreal Engine 5', 'MetaHuman', 'Blueprints', 'VR', 'AI'], featured: true },
-  thrombectomy: { github: `${GH}/mixed-reality-thrombectomy-simulation`, image: `${RAW}/mixed-reality-thrombectomy-simulation/main/media/screenshot_mr_view.png`, tags: ['Unity', 'C#', 'HLSL', 'Meta Quest', 'Mixed Reality'] },
+  resilience: { github: `${GH}/ResilienceProtocol`, demo: '/videos/resilience.mp4', image: '/images/projects/resilience.webp', still: '/images/projects/resilience.jpg', tags: ['Unreal Engine 5', 'MetaHuman', 'Blueprints', 'PC VR'], featured: true },
+  thrombectomy: { github: `${GH}/mixed-reality-thrombectomy-simulation`, demo: '/videos/thrombectomy.mp4', image: '/images/projects/thrombectomy.webp', still: '/images/projects/thrombectomy.jpg', tags: ['Unity', 'C#', 'HLSL', 'Meta Quest 3', 'Mixed Reality'] },
   assistant: { github: `${GH}/mixed-reality-visualizations`, image: `${RAW}/mixed-reality-visualizations/main/media/a5.png`, tags: ['Unity', 'C#', 'Azure OpenAI', 'REST APIs', 'Mixed Reality'] },
-  strokes: { github: `${GH}/living-strokes`, image: `${RAW}/living-strokes/main/Media/animated_strokes.png`, tags: ['Unity', 'HLSL', 'C#', 'Meta Quest', 'VR'] },
+  strokes: { github: `${GH}/living-strokes`, demo: '/videos/strokes.mp4', image: '/images/projects/strokes.webp', still: '/images/projects/strokes.jpg', tags: ['Unity', 'HLSL', 'C#', 'Meta Quest 3', 'Mixed Reality'] },
   platform: { github: `${GH}/platform-ink-npr-platformer`, image: `${RAW}/platform-ink-npr-platformer/main/media/level.png`, tags: ['C++', 'OpenGL', 'GLSL', 'SDL3'] },
 };
 const projects = (items) => items.map(p => ({ ...projectLinks[p.id], ...p }));
@@ -46,7 +46,8 @@ export const CONTENT = {
       'Simulation and interaction in virtual and mixed reality',
       'AI-driven characters',
     ],
-    heroThesis: 'See my thesis',
+    heroThesis: 'Visit my thesis project page',
+    heroThesisSub: 'Virtual evaluator realism and stress in VR',
     resume: 'View CV',
     status: 'Open to research and engineering opportunities',
     research: {
@@ -63,9 +64,9 @@ export const CONTENT = {
       tags: researchTags,
     },
     experience: [
-      { period: 'Sep 2026 to Present', role: 'Software Engineering Intern', org: 'IPMD, Inc. · Remote', logo: 'ipmd', points: [
-        'Improving performance and interaction in a WebXR art gallery (58 works, 10 rooms) used on phones, desktops and VR.',
-        'Raised frame rate on integrated graphics by about 75% in controlled tests and more than halved artwork memory.',
+      { period: 'Sep to Dec 2026', role: 'Software Engineering Intern', org: 'IPMD, Inc. · Remote', logo: 'ipmd', points: [
+        'Improved performance and interaction in a WebXR art gallery (58 works, 10 rooms) used on phones, desktops and VR.',
+        'Raised frame rate from 97 to 142 fps on integrated laptop graphics and from 9 to 40 fps on a mid-range phone, and about halved artwork memory.',
         "Built a browser tool that reads a mood from a robot's light color in video and plays a matching song.",
       ] },
       { period: 'Spring 2026 to Present', role: 'Graduate Researcher', org: 'University of Minnesota', logo: 'umn', points: [
@@ -73,9 +74,9 @@ export const CONTENT = {
         'Built the study system in Unreal Engine 5 for Meta Quest 3: task engine, facial capture and animation, hand input, staff console and logging.',
         'Drafted the IRB protocol, submitted in October 2026 and pending approval.',
       ] },
-      { period: 'Oct 2024 to Present', role: 'Lead Student Worker', org: 'UMN Dining Services', logo: 'umn', points: [
-        'Train student workers and coordinate shift coverage.',
-        'Bring operational problems to supervisors.',
+      { period: 'Oct 2024 to Dec 2026', role: 'Lead Student Worker', org: 'UMN Dining Services', logo: 'umn', points: [
+        'Trained student workers and coordinated shift coverage.',
+        'Brought operational problems to supervisors.',
       ] },
       { period: 'Apr to Jul 2024', role: 'Customer Service Associate', org: 'International Bank of Azerbaijan (ABB)', logo: 'abb', desc: 'Resolved customer application, account and payment issues through daily direct support.' },
       { period: 'Jul to Oct 2022', role: 'Unity Developer Intern', org: 'Azerbaijan Technical University', logo: 'unity', points: [
@@ -94,9 +95,9 @@ export const CONTENT = {
     projectIntro: 'Course and personal projects across VR, graphics, AI integration, and the web. Most are on GitHub.',
     coverLabels: ['ratings', 'users', 'movies'],
     projects: projects([
-      { id: 'resilience', short: 'A VR escape game where a MetaHuman enemy hunts you by sight and sound. It is where my thesis question started.', title: 'Resilience Protocol', sub: 'VR Game · Unreal Engine 5.6 · CSCI 5619', desc: "A first-person VR escape game built around stress induction. A MetaHuman enemy hunts the player by sight and sound through physics puzzles and three escalating stages, and the music changes with the enemy's state. It is also where my thesis question started. Tested informally only, with no user study." },
-      { id: 'thrombectomy', short: 'Mixed reality training for steering a guidewire and catheter through vessels built from CT-A scans, made with Alex Berg.', title: 'Mixed Reality Thrombectomy Simulator', sub: 'Simulation · Algorithms · Meta Quest 3 · CSCI 5629', desc: 'A mixed reality training prototype for steering a guidewire and catheter through vessel geometry built from CT-A scans. I made it with Alex Berg.', points: ['Vessel graph navigation: 917 nodes from 3,226 centerline points, 7 bifurcations', 'Guidewire and catheter motion with exact path retracing', 'Fluoroscopy mode, clot interaction, haptics and the interface', 'Built by Alex Berg: volume rendering, DICOM loading and segmentation display'] },
-      { id: 'strokes', short: 'A VR drawing tool where recorded controller motion makes each stroke move on its own, through a custom shader.', title: 'Living Strokes', sub: 'VR Drawing · GPU Animation · CSCI 8605', desc: 'A VR drawing tool where a recorded controller motion makes each stroke move on its own. The motion is baked into GPU textures and replayed by a custom HLSL vertex shader. It reproduces the controller path, not the full arm gesture.' },
+      { id: 'resilience', short: 'A PC VR escape room where a MetaHuman enemy hunts you by sight. It is where my thesis question started.', title: 'Resilience Protocol', sub: 'VR Game · Unreal Engine 5.6 · CSCI 5619', desc: 'A first-person escape room built around stress. You restore the power, collect a door code and match paintings while a MetaHuman enemy patrols and chases what it sees, and the music changes when it spots you. Only I and a few friends have tried it, with no user study.' },
+      { id: 'thrombectomy', short: 'Practice removing the clot that causes a stroke, on a hologram made from a real CT scan. Made with Alex Berg.', title: 'Mixed Reality Thrombectomy Simulator', sub: 'Simulation · Algorithms · Meta Quest 3 · CSCI 5629', desc: 'You find the clot with dye, steer the wire through the vessels, follow with the catheter and pull the clot out with a stent. It is a prototype that shows the workflow, not a medical device, and the scan covers the body rather than the brain.', points: ['Vessel graph from the same scan: 917 nodes, 7 forks', 'Wire and catheter simulation, dye, X-ray monitor, haptics and the interface', 'Tutorial, three cases and a result card', 'Built by Alex Berg: DICOM loading, volume rendering and segmentation views'] },
+      { id: 'strokes', short: 'Draw a line in the air, show it how to move, and it keeps moving that way.', title: 'Living Strokes', sub: 'Mixed Reality Drawing · GPU Animation · CSCI 8605', desc: 'A drawing app for Meta Quest 3. You draw a stroke, perform a movement, and the stroke repeats it in one of four styles. The motion is computed once per recording and played by a custom HLSL vertex shader, which held 72 fps with 100 moving strokes in a single test.' },
       { id: 'assistant', short: 'A spatial AI assistant on Meta Quest 3 that you talk to, with live camera context.', title: 'Mixed Reality AI Assistant', sub: 'AI Integration · Voice & Vision · CSCI 5629', desc: 'A spatial AI assistant for Meta Quest 3, combining voice interaction, live camera context, and scene-aware navigation.', points: ['Speech-to-speech pipeline with Azure OpenAI and Azure Speech REST APIs', 'Function calling and live camera context'] },
       { id: 'platform', short: 'A 3D platformer built from scratch in C++ and OpenGL, with its own toon rendering pipeline.', title: 'Platform Ink: NPR Platformer', sub: 'Graphics Programming · C++ / OpenGL', desc: 'A third-person 3D platformer built from scratch, with a custom rendering, collision, and level system. The stylized pipeline combines toon shading, rim lighting, and inverted-hull outlines.' },
       { id: 'dimension', short: 'A team scrollytelling site on how demographics shape movie ratings, built on MovieLens 100K.', title: 'Dimension', sub: 'Interactive Web · Data Visualization', desc: 'A team-built scrollytelling application exploring how demographics shape movie ratings, using the MovieLens 100K dataset.', points: ['Integrated five visualizations into one frontend', 'Built the age and genre line chart, with genre toggles, tooltips, sample-size indicators and scroll-driven transitions'] },
@@ -122,7 +123,8 @@ export const CONTENT = {
       'Virtual və qarışıq reallıqda simulyasiya və qarşılıqlı əlaqə',
       'Süni intellektlə idarə olunan personajlar',
     ],
-    heroThesis: 'Dissertasiyama baxın',
+    heroThesis: 'Dissertasiya layihəmin səhifəsinə keçin',
+    heroThesisSub: 'VR-də virtual qiymətləndiricinin realizmi və stress',
     resume: 'CV-yə baxın',
     status: 'Tədqiqat və mühəndislik imkanlarına açığam',
     research: {
@@ -139,9 +141,9 @@ export const CONTENT = {
       tags: researchTags,
     },
     experience: [
-      { period: '2026, sentyabr, davam edir', role: 'Proqram mühəndisliyi üzrə təcrübəçi', org: 'IPMD, Inc. · Distant', logo: 'ipmd', points: [
-        'Telefonda, kompüterdə və VR-da açılan WebXR sənət qalereyasının (58 əsər, 10 otaq) sürətini və istifadəsini yaxşılaşdırıram.',
-        'Nəzarət olunan testlərdə inteqrasiya olunmuş qrafikdə kadr sayını təxminən 75% artırdım və əsərlərin yaddaş istifadəsini yarıdan çox azaltdım.',
+      { period: '2026, sentyabr və dekabr arası', role: 'Proqram mühəndisliyi üzrə təcrübəçi', org: 'IPMD, Inc. · Distant', logo: 'ipmd', points: [
+        'Telefonda, kompüterdə və VR-da açılan WebXR sənət qalereyasının (58 əsər, 10 otaq) sürətini və istifadəsini yaxşılaşdırdım.',
+        'Noutbukun inteqrasiya olunmuş qrafikasında kadr sayını 97-dən 142-yə, orta səviyyəli telefonda 9-dan 40-a qaldırdım və əsərlərin yaddaş istifadəsini təxminən iki dəfə azaltdım.',
         'Videoda robotun işıq rəngindən əhval-ruhiyyəni oxuyan və uyğun mahnı çalan brauzer aləti hazırladım.',
       ] },
       { period: '2026, yaz, davam edir', role: 'Magistr tədqiqatçısı', org: 'Minnesota Universiteti', logo: 'umn', points: [
@@ -149,9 +151,9 @@ export const CONTENT = {
         'Meta Quest 3 üçün Unreal Engine 5-də tədqiqat sistemini qurdum: tapşırıq mühərriki, üz hərəkətlərinin qeydi və animasiya, əl ilə idarəetmə, işçi konsolu və qeyd sistemi.',
         'IRB protokolunun layihəsini hazırladım, 2026-cı ilin oktyabrında təqdim olundu və təsdiq gözlənilir.',
       ] },
-      { period: '2024, oktyabr, davam edir', role: 'Baş tələbə işçi', org: 'Minnesota Universitetinin qidalanma xidməti', logo: 'umn', points: [
-        'Tələbə işçiləri öyrədir və növbələrdə kimin işləyəcəyini əlaqələndirirəm.',
-        'İş zamanı yaranan problemləri rəhbərlərə çatdırıram.',
+      { period: '2024-cü ilin oktyabrından 2026-cı ilin dekabrına qədər', role: 'Baş tələbə işçi', org: 'Minnesota Universitetinin qidalanma xidməti', logo: 'umn', points: [
+        'Tələbə işçiləri öyrətmişəm və növbələrdə kimin işləyəcəyini əlaqələndirmişəm.',
+        'İş zamanı yaranan problemləri rəhbərlərə çatdırmışam.',
       ] },
       { period: '2024, aprel və iyul arası', role: 'Müştəri xidməti əməkdaşı', org: 'Azərbaycan Beynəlxalq Bankı (ABB)', logo: 'abb', desc: 'Müştərilərin müraciət, hesab və ödəniş problemlərini gündəlik birbaşa dəstək ilə həll etmişəm.' },
       { period: '2022, iyul və oktyabr arası', role: 'Unity tərtibatçısı (təcrübəçi)', org: 'Azərbaycan Texniki Universiteti', logo: 'unity', points: [
@@ -170,9 +172,9 @@ export const CONTENT = {
     projectIntro: 'VR, qrafika, süni intellekt inteqrasiyası və veb üzrə kurs və şəxsi layihələr. Çoxu GitHub-dadır.',
     coverLabels: ['qiymət', 'istifadəçi', 'film'],
     projects: projects([
-      { id: 'resilience', short: 'MetaHuman düşmənin sizi görərək və eşidərək təqib etdiyi VR qaçış oyunu. Dissertasiya sualım buradan yaranıb.', title: 'Resilience Protocol', sub: 'VR oyunu · Unreal Engine 5.6 · CSCI 5619', desc: 'Stress yaratmaq üçün hazırlanmış birinci şəxsdən VR qaçış oyunu. MetaHuman düşmən oyunçunu görmə və eşitmə ilə təqib edir, oyunçu fizika tapmacalarından və üç gərginləşən mərhələdən keçir, musiqi isə düşmənin vəziyyətinə görə dəyişir. Yalnız qeyri-rəsmi sınaqdan keçib, istifadəçi tədqiqatı aparılmayıb.' },
-      { id: 'thrombectomy', short: 'CT-A skanından qurulmuş damarlarda tel və kateteri idarə etməyi öyrədən qarışıq reallıq simulyatoru, Alex Berg ilə birlikdə.', title: 'Qarışıq reallıqda trombektomiya simulyatoru', sub: 'Simulyasiya · Alqoritmlər · Meta Quest 3 · CSCI 5629', desc: 'CT-A skanından qurulmuş damar həndəsəsində bələdçi tel və kateteri idarə etmək üçün təlim prototipi. Alex Berg ilə birlikdə hazırlamışam.', points: ['Damar qrafı üzrə naviqasiya: 3226 mərkəz xətti nöqtəsindən 917 düyün, 7 şaxələnmə', 'Dəqiq geri çəkilmə ilə tel və kateter hərəkəti', 'Flüoroskopiya rejimi, laxta ilə qarşılıqlı əlaqə, haptika və interfeys', 'Alex Berg: həcm renderi, DICOM yüklənməsi və seqmentasiyanın göstərilməsi'] },
-      { id: 'strokes', short: 'Qeydə alınmış nəzarətçi hərəkətinin xüsusi shader vasitəsilə çəkilmiş xətləri hərəkətə gətirdiyi VR rəsm aləti.', title: 'Living Strokes', sub: 'VR rəsm aləti · GPU animasiyası · CSCI 8605', desc: 'Qeydə alınmış nəzarətçi hərəkəti hər xətti özbaşına hərəkət etdirir. Hərəkət GPU teksturalarına yazılır və xüsusi HLSL vertex shader ilə təkrarlanır. Qolun tam jestini yox, nəzarətçinin yolunu təkrarlayır.' },
+      { id: 'resilience', short: 'MetaHuman düşmənin sizi görərək təqib etdiyi PC VR qaçış otağı. Dissertasiya sualım buradan yaranıb.', title: 'Resilience Protocol', sub: 'VR oyunu · Unreal Engine 5.6 · CSCI 5619', desc: 'Stress üzərində qurulmuş birinci şəxsdən qaçış otağı. Siz işığı bərpa edir, qapı kodunu toplayır və rəsmləri uyğunlaşdırırsınız, MetaHuman düşmən isə gəzir və gördüyünü qovur, sizi görəndə musiqi dəyişir. Onu yalnız mən və bir neçə dostum sınamışıq, istifadəçi tədqiqatı aparılmayıb.' },
+      { id: 'thrombectomy', short: 'Real CT skanından yaradılmış holoqramda insult törədən laxtanı çıxarmağın addımlarını məşq edin. Alex Berg ilə birlikdə.', title: 'Qarışıq reallıqda trombektomiya simulyatoru', sub: 'Simulyasiya · Alqoritmlər · Meta Quest 3 · CSCI 5629', desc: 'Siz boya ilə laxtanı tapır, teli damarlar boyu yönəldir, kateterlə onu izləyir və laxtanı stentlə çıxarırsınız. Bu, iş ardıcıllığını göstərən prototipdir, tibbi cihaz deyil, skan isə beyni yox, bədəni əhatə edir.', points: ['Eyni skandan damar qrafı: 917 düyün, 7 şaxələnmə', 'Tel və kateter simulyasiyası, boya, rentgen monitoru, haptika və interfeys', 'Təlimat, üç hal və nəticə kartı', 'Alex Berg hazırlayıb: DICOM yükləmə, həcm renderi və seqmentasiya görünüşləri'] },
+      { id: 'strokes', short: 'Havada xətt çəkin, necə hərəkət etməli olduğunu göstərin, o da elə hərəkət etməyə davam edəcək.', title: 'Living Strokes', sub: 'Qarışıq reallıqda rəsm · GPU animasiyası · CSCI 8605', desc: 'Meta Quest 3 üçün rəsm tətbiqi. Xətt çəkirsiniz, hərəkət göstərirsiniz və xətt onu dörd üslubdan birində təkrarlayır. Hərəkət hər qeyd üçün bir dəfə hesablanır və xüsusi HLSL vertex shader ilə oynadılır, bir sınaqda 100 hərəkətli xəttlə 72 kadr/saniyə saxlayıb.' },
       { id: 'assistant', short: 'Meta Quest 3-də danışa biləcəyiniz, canlı kamera görüntüsündən istifadə edən süni intellekt köməkçisi.', title: 'Qarışıq reallıq AI köməkçisi', sub: 'AI inteqrasiyası · Səs və görüntü · CSCI 5629', desc: 'Meta Quest 3 üçün səsli qarşılıqlı əlaqəni, canlı kamera görüntüsünü və səhnəyə uyğun naviqasiyanı birləşdirən məkan köməkçisi.', points: ['Azure OpenAI və Azure Speech REST API-ləri ilə nitqdən nitqə emal sistemi', 'Funksiya çağırışları və canlı kamera görüntüsü'] },
       { id: 'platform', short: 'C++ və OpenGL ilə sıfırdan yazılmış, öz toon render sistemi olan 3D platformer.', title: 'Platform Ink: NPR platformer', sub: 'Qrafika proqramlaşdırması · C++ / OpenGL', desc: 'Render, toqquşma və səviyyə sistemi sıfırdan yazılmış üçüncü şəxsdən 3D platformer. Stilizə edilmiş render toon kölgələndirmə, kənar işığı və konturları birləşdirir.' },
       { id: 'dimension', short: 'Demoqrafik göstəricilərin film reytinqlərinə təsirini araşdıran, MovieLens 100K əsasında komanda saytı.', title: 'Dimension', sub: 'İnteraktiv veb · Məlumatların vizuallaşdırılması', desc: 'MovieLens 100K məlumat toplusu əsasında demoqrafik göstəricilərin film reytinqlərinə təsirini araşdıran, səhifə sürüşdürüldükcə hekayə açılan komanda layihəsi.', points: ['Beş vizuallaşdırmanı vahid interfeysdə birləşdirmişəm', 'Janr seçimləri, ipucları, nümunə sayı göstəriciləri və sürüşdürmə keçidləri olan yaş və janr xətt qrafikini hazırlamışam'] },

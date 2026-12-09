@@ -145,7 +145,10 @@ const ProjectCard = ({ p, c }) => {
       )}
       {p.image && (
         <div className="proj-image-wrap">
-          <img className="proj-image" src={p.image} alt={p.title} loading="lazy" />
+          <picture>
+            {p.still && <source media="(prefers-reduced-motion: reduce)" srcSet={p.still} />}
+            <img className="proj-image" src={p.image} alt={p.title} loading="lazy" />
+          </picture>
         </div>
       )}
       <div className="proj-content">
@@ -262,10 +265,17 @@ export default function Portfolio() {
                 <div className="p-role">{c.role}</div>
                 <div className="p-affil">{c.affiliation}</div>
                 {c.about.slice(0, 2).map((parts, i) => <Para key={i} parts={parts} />)}
+                {SHOWCASE_LIVE && (
+                  <a href={SHOWCASE_URL} className="thesis-cta">
+                    <img src={c.research.still} alt="" />
+                    <span className="thesis-cta-text">
+                      <strong>{c.heroThesis}</strong>
+                      <small>{c.heroThesisSub}</small>
+                    </span>
+                    <span className="thesis-cta-arrow" aria-hidden="true">→</span>
+                  </a>
+                )}
                 <div className="hero-actions">
-                  {SHOWCASE_LIVE
-                    ? <a href={SHOWCASE_URL} className="btn-primary">{c.heroThesis}</a>
-                    : <a href="#research" className="btn-primary" onClick={(event) => { event.preventDefault(); scrollTo("research"); }}>{c.heroThesis}</a>}
                   <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary">{c.resume} <span aria-hidden="true">↗</span></a>
                   <a href="https://github.com/Ehtiram-Shukurov" target="_blank" rel="noreferrer" aria-label={c.socialLabels.github} className="icon-btn"><GHIcon /></a>
                   <a href="https://www.linkedin.com/in/ehtiram-shukurov/" target="_blank" rel="noreferrer" aria-label={c.socialLabels.linkedin} className="icon-btn"><LIIcon /></a>
