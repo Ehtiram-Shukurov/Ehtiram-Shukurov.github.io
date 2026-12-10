@@ -149,6 +149,11 @@ const ProjectCard = ({ p, c }) => {
             {p.still && <source media="(prefers-reduced-motion: reduce)" srcSet={p.still} />}
             <img className="proj-image" src={p.image} alt={p.title} loading="lazy" />
           </picture>
+          {p.demo && (
+            <a href={p.demo} target="_blank" rel="noreferrer" className="play-pill" aria-label={`${c.linkLabels.demo}: ${p.title}`}>
+              <IconPlay /> {c.linkLabels.demo}
+            </a>
+          )}
         </div>
       )}
       <div className="proj-content">
@@ -173,7 +178,7 @@ const ProjectCard = ({ p, c }) => {
           )}
           {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="proj-link">{c.linkLabels.live} <span aria-hidden="true">↗</span></a>}
           {p.demo && (
-            <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link">
+            <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link proj-link-video">
               <IconPlay /> {c.linkLabels.demo}
             </a>
           )}

@@ -89,7 +89,7 @@ export const CONTENT = {
       { period: '2020 to 2024', role: 'BS in Information Technology', org: 'Azerbaijan Technical University', logo: 'aztu', desc: 'SABAH Groups honors program. Graduated with honors, 97/100.' },
     ],
     badges: { progress: 'In Progress' },
-    linkLabels: { code: 'View Code', demo: 'Watch Demo', live: 'Live Demo' },
+    linkLabels: { code: 'View Code', demo: 'Watch video', live: 'Live Demo' },
     contribution: 'My contribution',
     details: { show: 'Details', hide: 'Hide details' },
     projectIntro: 'Course and personal projects across VR, graphics, AI integration, and the web. Most are on GitHub.',
