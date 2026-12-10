@@ -12,7 +12,7 @@ export const HERO_PHOTO = '';
 
 const projectLinks = {
   dimension: { github: `${GH}/movie-ratings-scrollytelling`, live: 'https://ehtiram-shukurov.github.io/movie-ratings-scrollytelling/', cover: 'dimension', tags: ['SvelteKit', 'D3.js', 'TypeScript'] },
-  resilience: { github: `${GH}/ResilienceProtocol`, demo: '/videos/resilience.mp4', image: '/images/projects/resilience.webp', still: '/images/projects/resilience.jpg', tags: ['Unreal Engine 5', 'MetaHuman', 'Blueprints', 'PC VR'], featured: true },
+  resilience: { github: `${GH}/ResilienceProtocol`, demo: 'https://youtu.be/MzoG5nX5VU8', image: '/images/projects/resilience.webp', still: '/images/projects/resilience.jpg', tags: ['Unreal Engine 5', 'MetaHuman', 'Blueprints', 'PC VR'], featured: true },
   thrombectomy: { github: `${GH}/mixed-reality-thrombectomy-simulation`, demo: 'https://youtu.be/WMqLV6-o-No', image: '/images/projects/thrombectomy.webp', still: '/images/projects/thrombectomy.jpg', tags: ['Unity', 'C#', 'HLSL', 'Meta Quest 3', 'Mixed Reality'] },
   assistant: { github: `${GH}/mixed-reality-visualizations`, image: `${RAW}/mixed-reality-visualizations/main/media/a5.png`, tags: ['Unity', 'C#', 'Azure OpenAI', 'REST APIs', 'Mixed Reality'] },
   strokes: { github: `${GH}/living-strokes`, demo: 'https://youtu.be/s8mK_PeMQ7c', image: '/images/projects/strokes.webp', still: '/images/projects/strokes.jpg', tags: ['Unity', 'HLSL', 'C#', 'Meta Quest 3', 'Mixed Reality'] },
