@@ -5,6 +5,7 @@ const RAW = 'https://raw.githubusercontent.com/Ehtiram-Shukurov';
 // Set SHOWCASE_LIVE to false if that page is taken offline.
 export const SHOWCASE_URL = 'https://ehtiram-shukurov.github.io/virtual-evaluator-showcase/';
 export const SHOWCASE_LIVE = true;
+const THESIS_VIDEO = 'https://youtu.be/DKo86tqqKJU';
 
 // Hero photo. Leave empty for now. When ready, put the image in public/images/
 // and set the path here, for example: '/images/ezra.jpg'
@@ -54,9 +55,11 @@ export const CONTENT = {
       sub: 'MS thesis, advised by Prof. Victoria Interrante',
       title: 'Does a more realistic virtual evaluator cause more stress in VR?',
       badge: 'In progress',
-      image: '/images/evaluator-wipe.gif',
-      still: '/images/evaluator-still.jpg',
-      imageAlt: 'The MetaHuman evaluator and the Rocketbox evaluator at the same desk, shown one wiping into the other',
+      demo: THESIS_VIDEO,
+      image: '/images/thesis.webp',
+      still: '/images/thesis.jpg',
+      thumb: '/images/thesis-thumb.jpg',
+      imageAlt: 'The faces of the MetaHuman evaluator and the Rocketbox evaluator, each shown first as a wireframe and then finished',
       desc: 'Participants solve timed arithmetic on a Meta Quest 3 while a MetaHuman evaluator, a Rocketbox evaluator or nobody sits across the table. Both evaluators play the same voice and movements, so the intended difference is only how they look.',
       statusLabel: 'Status',
       status: 'The protocol is under IRB review, with data collection planned for Spring 2027.',
@@ -131,9 +134,11 @@ export const CONTENT = {
       sub: 'Magistr dissertasiyası, elmi rəhbər Prof. Victoria Interrante',
       title: 'Daha realist virtual qiymətləndirici VR-də daha çox stress yaradırmı?',
       badge: 'Davam edir',
-      image: '/images/evaluator-wipe.gif',
-      still: '/images/evaluator-still.jpg',
-      imageAlt: 'Eyni masa arxasında MetaHuman və Rocketbox qiymətləndiriciləri, biri digərinə keçir',
+      demo: THESIS_VIDEO,
+      image: '/images/thesis.webp',
+      still: '/images/thesis.jpg',
+      thumb: '/images/thesis-thumb.jpg',
+      imageAlt: 'MetaHuman və Rocketbox qiymətləndiricilərinin üzləri, əvvəlcə tor model, sonra hazır görünüş',
       desc: 'İştirakçılar Meta Quest 3 ilə vaxt məhdudiyyəti olan hesablamaları həll edirlər. Masanın qarşı tərəfində MetaHuman qiymətləndirici, Rocketbox qiymətləndirici oturur, ya da heç kim oturmur. Hər iki qiymətləndirici eyni səsi və eyni hərəkətləri oynadır, buna görə nəzərdə tutulan yeganə fərq onların görünüşüdür.',
       statusLabel: 'Vəziyyət',
       status: 'Protokol etika komissiyasının (IRB) baxışındadır, məlumat toplanması 2027-ci ilin yazında planlaşdırılır.',

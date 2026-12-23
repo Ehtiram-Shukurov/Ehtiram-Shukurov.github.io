@@ -272,7 +272,7 @@ export default function Portfolio() {
                 {c.about.slice(0, 2).map((parts, i) => <Para key={i} parts={parts} />)}
                 {SHOWCASE_LIVE && (
                   <a href={SHOWCASE_URL} className="thesis-cta">
-                    <img src={c.research.still} alt="" />
+                    <img src={c.research.thumb} alt="" />
                     <span className="thesis-cta-text">
                       <strong>{c.heroThesis}</strong>
                       <small>{c.heroThesisSub}</small>
@@ -303,10 +303,17 @@ export default function Portfolio() {
           <section id="research" className="p-section">
             <h2 className="section-title">{c.navLabels[NAV_IDS.indexOf("research")]}</h2>
             <article className="research-card compact">
-              <picture className="research-media">
-                <source media="(prefers-reduced-motion: reduce)" srcSet={c.research.still} />
-                <img src={c.research.image} alt={c.research.imageAlt} loading="lazy" />
-              </picture>
+              <div className="research-media">
+                <div className="research-pic">
+                  <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcSet={c.research.still} />
+                    <img src={c.research.image} alt={c.research.imageAlt} loading="lazy" />
+                  </picture>
+                  <a href={c.research.demo} target="_blank" rel="noreferrer" className="play-pill" aria-label={`${c.linkLabels.demo}: ${c.research.title}`}>
+                    <IconPlay /> {c.linkLabels.demo}
+                  </a>
+                </div>
+              </div>
               <div className="research-body">
                 <p className="meta-line">{c.research.sub}</p>
                 <h3 className="research-title">
@@ -316,11 +323,12 @@ export default function Portfolio() {
                 <p className="research-desc">{c.research.desc}</p>
                 <p className="research-status"><strong>{c.research.statusLabel}</strong>{c.research.status}</p>
                 <p className="proj-tags">{c.research.tags.join(', ')}</p>
-                {SHOWCASE_LIVE && (
-                  <div className="proj-links">
-                    <a href={SHOWCASE_URL} target="_blank" rel="noreferrer" className="proj-link">{c.research.link} <span aria-hidden="true">↗</span></a>
-                  </div>
-                )}
+                <div className="proj-links">
+                  {SHOWCASE_LIVE && <a href={SHOWCASE_URL} target="_blank" rel="noreferrer" className="proj-link">{c.research.link} <span aria-hidden="true">↗</span></a>}
+                  <a href={c.research.demo} target="_blank" rel="noreferrer" className="proj-link proj-link-video">
+                    <IconPlay /> {c.linkLabels.demo}
+                  </a>
+                </div>
               </div>
             </article>
           </section>

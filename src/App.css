@@ -433,6 +433,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-o
 .research-card.compact { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
 .research-media { display: block; padding: 18px 0 18px 18px; }
 .research-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.research-pic { position: relative; }
 .research-card.compact .research-title { font-size: 1.25rem; margin: 6px 0 12px; }
 .research-card.compact .research-desc { font-size: 0.95rem; margin-bottom: 14px; }
 .research-card.compact .research-status { font-size: 0.92rem; margin: 0 0 14px; padding-top: 14px; }
